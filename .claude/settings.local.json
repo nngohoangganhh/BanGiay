@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(mvn clean:*)",
+      "Bash(mvn:*)",
+      "Bash(taskkill:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "WebFetch(domain:localhost)",
+      "Bash(curl:*)",
+      "Bash(dir)",
+      "Bash(dir src)",
+      "Bash(dir:*)",
+      "Bash(tree:*)",
+      "Bash(grep:*)",
+      "Bash(mv:*)",
+      "Bash(tasklist)",
+      "Bash(/bashes)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Store - Premium Electronics</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="premium-theme">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg premium-navbar">
+    <div class="container">
+        <a class="navbar-brand premium-brand" href="/user/home">
+            <div class="brand-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div class="brand-text">
+                <span class="brand-name">ElectroTech</span>
+                <span class="brand-subtitle">Premium Electronics</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="navbar-nav premium-nav me-auto ms-5">
+                <a class="nav-link premium-nav-link" href="/user/products">
+                    <i class="fas fa-microchip me-2"></i>Sản phẩm
+                </a>
+                <a class="nav-link premium-nav-link" href="/user/contact">
+                    <i class="fas fa-headset me-2"></i>Hỗ trợ
+                </a>
+            </div>
+
+            <div class="navbar-nav premium-actions ms-auto">
+                <a class="nav-link premium-action-link position-relative me-3" href="/user/cart">
+                    <div class="action-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span id="cartCounter" class="action-badge" style="display: none;">0</span>
+                    </div>
+                </a>
+                <a class="nav-link premium-action-link position-relative me-3" href="/user/wishlist">
+                    <div class="action-icon">
+                        <i class="fas fa-heart"></i>
+                        <span id="wishlistCounter" class="action-badge" style="display: none;">0</span>
+                    </div>
+                </a>
+                <div class="nav-item dropdown">
+                    <a class="nav-link premium-user-dropdown" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </a>
+                    <ul class="dropdown-menu premium-dropdown">
+                        <li><a class="dropdown-item premium-dropdown-item" href="/user/profile">
+                            <i class="fas fa-user-edit me-3"></i>Thông tin cá nhân</a></li>
+                        <li><a class="dropdown-item premium-dropdown-item" href="/user/wishlist">
+                            <i class="fas fa-heart me-3"></i>Yêu thích</a></li>
+                        <li><a class="dropdown-item premium-dropdown-item" href="/user/orders">
+                            <i class="fas fa-clock me-3"></i>Lịch sử đặt hàng</a></li>
+                        <li><hr class="dropdown-divider premium-divider"></li>
+                        <li><a class="dropdown-item premium-dropdown-item text-danger" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-3"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="premium-main" id="pageContent">
+    <!-- Universal Skeleton Loading Placeholder -->
+    <div class="skeleton-container" id="skeletonLoader">
+        <div class="skeleton-content">
+            <div class="container">
+                <!-- Simple breadcrumb skeleton -->
+                <div class="skeleton-breadcrumb-simple">
+                    <div class="skeleton-breadcrumb-dot"></div>
+                    <div class="skeleton-breadcrumb-dot"></div>
+                    <div class="skeleton-breadcrumb-dot"></div>
+                </div>
+
+                <!-- Universal content blocks -->
+                <div class="skeleton-content-area">
+                    <div class="skeleton-block large"></div>
+                    <div class="skeleton-block-group">
+                        <div class="skeleton-block medium"></div>
+                        <div class="skeleton-block medium"></div>
+                    </div>
+                    <div class="skeleton-block small"></div>
+                    <div class="skeleton-block-group">
+                        <div class="skeleton-block small"></div>
+                        <div class="skeleton-block small"></div>
+                        <div class="skeleton-block small"></div>
+                    </div>
+                    <div class="skeleton-block medium"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page content will be loaded here -->
+</main>
+
+<!-- Footer -->
+<footer class="bg-dark text-light pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <!-- Logo & Description -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mb-3">
+                    <h5 class="text-white">
+                        <i class="fas fa-laptop me-2 text-primary"></i>Electronic Store
+                    </h5>
+                    <p class="text-muted small">
+                        Chuyên cung cấp phụ kiện máy tính chính hãng với chất lượng tốt nhất và giá cả hợp lý.
+                        Đồng hành cùng công nghệ hiện đại.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="text-white mb-3">Điều hướng</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a href="/user/home" class="text-muted text-decoration-none hover-link">
+                            <i class="fas fa-home me-2"></i>Trang chủ
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="/user/products" class="text-muted text-decoration-none hover-link">
+                            <i class="fas fa-box me-2"></i>Sản phẩm
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#" class="text-muted text-decoration-none hover-link">
+                            <i class="fas fa-info-circle me-2"></i>Giới thiệu
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="/user/faq" class="text-muted text-decoration-none hover-link">
+                            <i class="fas fa-question-circle me-2"></i>FAQ
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="/user/contact" class="text-muted text-decoration-none hover-link">
+                            <i class="fas fa-envelope me-2"></i>Liên hệ
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="text-white mb-3">Dịch vụ</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a href="#" class="text-muted text-decoration-none hover-link">
+                            <i class="fas fa-shipping-fast me-2"></i>Giao hàng nhanh
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#" class="text-muted text-decoration-none hover-link">
+                            <i class="fas fa-shield-alt me-2"></i>Bảo hành chính hãng
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#" class="text-muted text-decoration-none hover-link">
+                            <i class="fas fa-headset me-2"></i>Hỗ trợ 24/7
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#" class="text-muted text-decoration-none hover-link">
+                            <i class="fas fa-undo me-2"></i>Đổi trả dễ dàng
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h6 class="text-white mb-3">Thông tin liên hệ</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                        <span class="text-muted">123 Đường ABC, Quận XYZ, TP.HCM</span>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-phone me-2 text-primary"></i>
+                        <a href="tel:0123456789" class="text-muted text-decoration-none hover-link">0123 456 789</a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-envelope me-2 text-primary"></i>
+                        <a href="mailto:info@electronicstore.com" class="text-muted text-decoration-none hover-link">info@electronicstore.com</a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-clock me-2 text-primary"></i>
+                        <span class="text-muted">8:00 - 22:00 (T2-CN)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="text-white mb-3">Kết nối với chúng tôi</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="#" class="btn btn-outline-primary btn-sm social-btn" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-danger btn-sm social-btn" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-dark btn-sm social-btn" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-gradient btn-sm social-btn" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-info btn-sm social-btn" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="row mt-4 pt-4 border-top border-secondary">
+            <div class="col-md-8 mb-2">
+                <p class="text-muted mb-0">
+                    <small>
+                        © 2025 Electronic Store. All rights reserved. |
+                        <a href="#" class="text-muted text-decoration-none hover-link">Điều khoản sử dụng</a> |
+                        <a href="#" class="text-muted text-decoration-none hover-link">Chính sách bảo mật</a>
+                    </small>
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <p class="text-muted mb-0">
+                    <small>
+                        <i class="fas fa-heart text-danger"></i> Developed with love by Electronic Store Team
+                    </small>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* Premium Theme Root Variables */
+    :root {
+        --neutral-900: #121212;
+        --neutral-700: #2E2E2E;
+        --neutral-500: #9E9E9E;
+        --neutral-200: #E0E0E0;
+        --neutral-50: #FAFAFA;
+        --white: #FFFFFF;
+        --accent-primary: #3B82F6;
+        --accent-secondary: #8B5CF6;
+        --gradient-primary: linear-gradient(135deg, #3B82F6, #8B5CF6);
+    }
+
+    /* Global Premium Theme */
+    .premium-theme {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(180deg, var(--neutral-50) 0%, #F8FAFC 100%);
+        color: var(--neutral-900);
+        line-height: 1.6;
+        font-weight: 400;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Premium Navigation */
+    .premium-navbar {
+        background: var(--white);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+        border-bottom: 1px solid var(--neutral-200);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+    }
+
+    .premium-brand {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .brand-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--gradient-primary);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .brand-icon i {
+        color: var(--white);
+        font-size: 20px;
+    }
+
+    .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+    }
+
+    .brand-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--neutral-900);
+        letter-spacing: -0.025em;
+    }
+
+    .brand-subtitle {
+        font-size: 12px;
+        color: var(--neutral-500);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    /* Premium Navigation Links */
+    .premium-nav-link {
+        color: var(--neutral-700) !important;
+        font-weight: 500;
+        padding: 8px 16px !important;
+        border-radius: 8px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+    }
+
+    .premium-nav-link:hover {
+        color: var(--accent-primary) !important;
+        background: rgba(59, 130, 246, 0.08);
+        transform: translateY(-1px);
+    }
+
+    .premium-nav-link.active {
+        color: var(--accent-primary) !important;
+        background: rgba(59, 130, 246, 0.12);
+        font-weight: 600;
+    }
+
+    /* Premium Actions */
+    .premium-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .premium-action-link {
+        padding: 8px !important;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .action-icon {
+        position: relative;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--neutral-50);
+        border-radius: 8px;
+        border: 1px solid var(--neutral-200);
+        transition: all 0.3s ease;
+    }
+
+    .action-icon:hover {
+        background: var(--white);
+        border-color: var(--accent-primary);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        transform: translateY(-1px);
+    }
+
+    .action-icon i {
+        color: var(--neutral-700);
+        font-size: 16px;
+        transition: color 0.3s ease;
+    }
+
+    .action-icon:hover i {
+        color: var(--accent-primary);
+    }
+
+    .action-badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        background: var(--gradient-primary);
+        color: var(--white);
+        font-size: 10px;
+        font-weight: 600;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Premium User Dropdown */
+    .premium-user-dropdown {
+        padding: 4px !important;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        background: var(--gradient-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .user-avatar:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .user-avatar i {
+        color: var(--white);
+        font-size: 16px;
+    }
+
+    /* Premium Dropdown */
+    .premium-dropdown {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        padding: 8px 0;
+        margin-top: 8px;
+        background: var(--white);
+        min-width: 200px;
+    }
+
+    .premium-dropdown-item {
+        padding: 12px 20px;
+        color: var(--neutral-700);
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border-radius: 0;
+    }
+
+    .premium-dropdown-item:hover {
+        background: var(--neutral-50);
+        color: var(--accent-primary);
+    }
+
+    .premium-dropdown-item i {
+        width: 16px;
+        opacity: 0.7;
+    }
+
+    .premium-divider {
+        margin: 8px 16px;
+        border-color: var(--neutral-200);
+        opacity: 0.5;
+    }
+
+    /* Premium Main Content */
+    .premium-main {
+        flex: 1;
+        padding: 0;
+        background: var(--neutral-50);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 991.98px) {
+        .premium-navbar {
+            padding: 0.75rem 0;
+        }
+
+        .brand-name {
+            font-size: 18px;
+        }
+
+        .navbar-collapse {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--neutral-200);
+        }
+
+        .premium-nav {
+            margin-bottom: 1rem;
+        }
+
+        .premium-actions {
+            justify-content: flex-start;
+        }
+    }
+
+    /* Navbar Toggler */
+    .navbar-toggler {
+        border: none;
+        padding: 4px 8px;
+        border-radius: 6px;
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: none;
+    }
+
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23121212' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* Footer Styling */
+    footer {
+        background: var(--neutral-900) !important;
+        margin-top: auto;
+    }
+
+    footer h5, footer h6 {
+        color: var(--white) !important;
+        font-weight: 600;
+    }
+
+    footer .text-muted {
+        color: var(--neutral-500) !important;
+    }
+
+    footer p, footer li {
+        color: var(--neutral-500) !important;
+    }
+
+    .hover-link {
+        color: var(--neutral-500) !important;
+        text-decoration: none !important;
+        transition: color 0.3s ease;
+    }
+
+    .hover-link:hover {
+        color: var(--accent-primary) !important;
+    }
+
+    /* Social Media Buttons */
+    .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        color: var(--white) !important;
+        border: 2px solid;
+    }
+
+    .social-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        color: var(--white) !important;
+    }
+
+    .social-btn.btn-outline-primary {
+        border-color: #1877f2;
+    }
+    .social-btn.btn-outline-primary:hover {
+        background-color: #1877f2;
+    }
+
+    .social-btn.btn-outline-danger {
+        border-color: #ff0000;
+    }
+    .social-btn.btn-outline-danger:hover {
+        background-color: #ff0000;
+    }
+
+    .social-btn.btn-outline-dark {
+        border-color: #000000;
+        background-color: var(--white);
+        color: #000000 !important;
+    }
+    .social-btn.btn-outline-dark:hover {
+        background-color: #000000;
+        color: var(--white) !important;
+    }
+
+    .btn-outline-gradient {
+        border: 2px solid #e1306c;
+        color: #e1306c !important;
+    }
+
+    .btn-outline-gradient:hover {
+        background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        color: var(--white) !important;
+        border-color: transparent;
+    }
+
+    .social-btn.btn-outline-info {
+        border-color: #0077b5;
+    }
+    .social-btn.btn-outline-info:hover {
+        background-color: #0077b5;
+    }
+
+    .border-secondary {
+        border-color: var(--neutral-700) !important;
+    }
+
+    footer .text-muted small a {
+        color: var(--neutral-500) !important;
+    }
+
+    footer .text-muted small a:hover {
+        color: var(--accent-primary) !important;
+    }
+
+    footer .text-primary {
+        color: var(--accent-primary) !important;
+    }
+
+    /* Universal Skeleton Loading Styles */
+    .skeleton-container {
+        min-height: 70vh;
+        background: var(--neutral-50);
+        display: flex;
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+
+    .skeleton-content {
+        width: 100%;
+        padding: 40px 0 60px;
+        background: linear-gradient(135deg, #FAFAFA 0%, #F8FAFC 100%);
+    }
+
+    /* Simple breadcrumb skeleton */
+    .skeleton-breadcrumb-simple {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 48px;
+    }
+
+    .skeleton-breadcrumb-dot {
+        width: 8px;
+        height: 8px;
+        background: linear-gradient(90deg, #E0E0E0 25%, #F0F0F0 50%, #E0E0E0 75%);
+        background-size: 200% 100%;
+        animation: skeleton-loading 1.5s infinite;
+        border-radius: 50%;
+    }
+
+    .skeleton-breadcrumb-dot:nth-child(1) { animation-delay: 0s; }
+    .skeleton-breadcrumb-dot:nth-child(2) { animation-delay: 0.2s; }
+    .skeleton-breadcrumb-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Universal content blocks */
+    .skeleton-content-area {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .skeleton-block {
+        background: linear-gradient(90deg, #E0E0E0 25%, #F0F0F0 50%, #E0E0E0 75%);
+        background-size: 200% 100%;
+        animation: skeleton-loading 1.5s infinite;
+        border-radius: 8px;
+    }
+
+    .skeleton-block.large {
+        height: 120px;
+        width: 100%;
+    }
+
+    .skeleton-block.medium {
+        height: 80px;
+        width: 100%;
+    }
+
+    .skeleton-block.small {
+        height: 40px;
+        width: 100%;
+    }
+
+    .skeleton-block-group {
+        display: grid;
+        gap: 20px;
+    }
+
+    .skeleton-block-group:nth-child(2) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .skeleton-block-group:nth-child(4) {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    @keyframes skeleton-loading {
+        0% {
+            background-position: -200% 0;
+        }
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    /* Hide skeleton when content loads */
+    .skeleton-hidden {
+        display: none !important;
+    }
+
+    /* Skeleton pulse effect for variety */
+    .skeleton-block:nth-child(odd) {
+        animation-delay: 0.3s;
+    }
+
+    .skeleton-block:nth-child(even) {
+        animation-delay: 0.6s;
+    }
+
+    /* Responsive Footer */
+    @media (max-width: 768px) {
+        footer .col-lg-3, footer .col-lg-2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            width: 35px;
+            height: 35px;
+        }
+
+        .skeleton-title-main {
+            width: 250px;
+            height: 36px;
+        }
+
+        .skeleton-title-sub {
+            width: 200px;
+        }
+
+        .skeleton-grid {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .skeleton-image {
+            height: 180px;
+        }
+    }
+</style>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/CartService.js"></script>
+<script src="/js/cart.js"></script>
+<script src="/js/wishlist.js"></script>
+
+<script>
+    // Skeleton Loading Management
+    function hideSkeleton() {
+        const skeletonLoader = document.getElementById('skeletonLoader');
+        if (skeletonLoader) {
+            skeletonLoader.classList.add('skeleton-hidden');
+        }
+    }
+
+    function showSkeleton() {
+        const skeletonLoader = document.getElementById('skeletonLoader');
+        if (skeletonLoader) {
+            skeletonLoader.classList.remove('skeleton-hidden');
+        }
+    }
+
+    // Make functions globally available
+    window.hideSkeleton = hideSkeleton;
+    window.showSkeleton = showSkeleton;
+
+    // Initialize user layout dropdown functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Initializing user layout...');
+
+        // Initialize Bootstrap dropdown
+        const dropdownElementList = document.querySelectorAll('.dropdown-toggle');
+        const dropdownList = [...dropdownElementList].map(dropdownToggleEl => new bootstrap.Dropdown(dropdownToggleEl));
+
+        // Set active navigation based on current URL
+        setActiveNavigation();
+
+        console.log('User layout initialized successfully');
+    });
+
+    function setActiveNavigation() {
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+        // Remove active class from all nav links
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+        });
+
+        // Add active class to current page nav link
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && currentPath === href) {
+                link.classList.add('active');
+            } else if (href && currentPath.startsWith(href) && href !== '/user/home') {
+                // For sub-pages like /user/products/123, highlight /user/products
+                link.classList.add('active');
+            }
+        });
+
+        // Special case for home page
+        if (currentPath === '/user/home' || currentPath === '/') {
+            const homeLink = document.querySelector('.navbar-brand');
+            if (homeLink) {
+                homeLink.style.opacity = '1';
+            }
+        }
+    }
+</script>
+</body>
+</html>
