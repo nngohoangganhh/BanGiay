@@ -307,13 +307,13 @@
                     <style>
                         /* Wishlist Page Styles with Premium Color Scheme */
                         :root {
-                            --neutral-900: #121212;  /* Text chính (heading) */
-                            --neutral-700: #2E2E2E;  /* Text body, nhãn phụ */
-                            --neutral-500: #9E9E9E;  /* Placeholder, text phụ */
-                            --neutral-200: #E0E0E0;  /* Border, divider */
-                            --neutral-50: #FAFAFA;   /* Background sáng */
+                            --neutral-900: #000000;  /* Text chính (heading) */
+                            --neutral-700: #000000;  /* Text body, nhãn phụ */
+                            --neutral-500: #2c3e50;  /* Placeholder, text phụ */
+                            --neutral-200: #ff6b35;  /* Border, divider */
+                            --neutral-50: #ffffff;   /* Background sáng */
                             --white: #FFFFFF;        /* Nền chính */
-                            --primary: #3B82F6;      /* Primary color */
+                            --primary: #ff6b35;      /* Primary color */
                             --success: #10B981;      /* Success color */
                             --danger: #EF4444;       /* Danger color */
                             --heart: #E11D48;        /* Heart color */
@@ -322,7 +322,7 @@
                         /* Wishlist Header */
                         .wishlist-header {
                             padding: 40px 0 60px;
-                            background: linear-gradient(135deg, var(--neutral-50) 0%, #F8FAFC 100%);
+                            background: linear-gradient(135deg, var(--neutral-50) 0%, #f8f9fa 100%);
                             border-bottom: 1px solid var(--neutral-200);
                         }
 
@@ -410,7 +410,7 @@
                         }
 
                         .premium-btn-continue {
-                            background: linear-gradient(135deg, var(--primary), #8B5CF6);
+                            background: linear-gradient(135deg, var(--primary), #2c3e50);
                             color: var(--white);
                         }
 
@@ -463,7 +463,7 @@
                             width: 48px;
                             height: 48px;
                             font-size: 20px;
-                            background: linear-gradient(135deg, var(--primary), #8B5CF6);
+                            background: linear-gradient(135deg, var(--primary), #2c3e50);
                         }
 
                         .recommended-subtitle {
@@ -618,7 +618,7 @@
                             position: relative;
                             height: 220px;
                             overflow: hidden;
-                            background: linear-gradient(135deg, var(--neutral-50), #F8FAFC);
+                            background: linear-gradient(135deg, var(--neutral-50), #f8f9fa);
                         }
 
                         .wishlist-image {
@@ -869,7 +869,7 @@
                             position: relative;
                             height: 220px;
                             overflow: hidden;
-                            background: linear-gradient(135deg, var(--neutral-50), #F8FAFC);
+                            background: linear-gradient(135deg, var(--neutral-50), #f8f9fa);
                         }
 
                         .product-image {
@@ -1189,7 +1189,7 @@
                             <div class="wishlist-info">
                                 <div class="wishlist-category">
                                     <i class="fas fa-tag"></i>
-                                    <span>Electronics</span>
+                                    <span>Sneaker</span>
                                 </div>
                                 <h3 class="wishlist-name" onclick="viewProduct(${item.product.id})" style="cursor: pointer;">
                                     ${escapeHtml(item.product.name || 'Không có tên')}
@@ -1287,7 +1287,7 @@
                             <div class="product-info">
                                 <div class="product-category">
                                     <i class="fas fa-tag"></i>
-                                    <span>Electronics</span>
+                                    <span>Sneaker</span>
                                 </div>
                                 <h3 class="product-name">${escapeHtml(product.name)}</h3>
                                 <div class="product-footer">

@@ -1,4 +1,4 @@
-/* Custom styles for Electronic Store */
+/* Custom styles for SneakerHouse */
 
 body {
     min-height: 100vh;
@@ -49,20 +49,20 @@ main {
 }
 
 .btn-primary {
-    background: linear-gradient(45deg, #007bff, #0056b3);
+    background: linear-gradient(45deg, #ef4444, #111827);
     border: none;
     padding: 12px 30px;
     font-weight: 500;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(45deg, #0056b3, #004085);
+    background: linear-gradient(45deg, #dc2626, #0f172a);
     transform: translateY(-1px);
 }
 
 /* Dashboard */
 .dashboard-header {
-    background: linear-gradient(45deg, #007bff, #0056b3);
+    background: linear-gradient(45deg, #ef4444, #111827);
     color: white;
     padding: 2rem 0;
     margin-bottom: 2rem;
@@ -109,11 +109,11 @@ main {
 
 .sidebar .nav-link:hover {
     background-color: #e9ecef;
-    color: #007bff;
+    color: #ef4444;
 }
 
 .sidebar .nav-link.active {
-    background-color: #007bff;
+    background-color: #ef4444;
     color: white;
 }
 
@@ -153,7 +153,7 @@ main {
 
 /* Utilities */
 .text-gradient {
-    background: linear-gradient(45deg, #007bff, #0056b3);
+    background: linear-gradient(45deg, #ef4444, #111827);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

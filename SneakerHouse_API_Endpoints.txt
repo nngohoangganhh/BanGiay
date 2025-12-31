@@ -1,0 +1,550 @@
+🔌 CHI TIẾT CÁC API ENDPOINTS CHO FRONTEND - SNEAKERHOUSE
+================================================================
+
+🌐 Base URL: http://localhost:8080
+📱 Port: 8080
+🔧 CORS: Enabled cho tất cả origins
+📝 Format: JSON
+
+================================================================
+🔐 1. AUTHENTICATION API (/api/auth)
+================================================================
+
+Đăng nhập:
+POST /api/auth/login
+Content-Type: application/json
+Body: {
+  "username": "string",
+  "password": "string"
+}
+Response: {
+  "success": true,
+  "message": "Đăng nhập thành công",
+  "data": {
+    "id": 1,
+    "username": "user123",
+    "email": "user@example.com",
+    "fullName": "Nguyễn Văn A",
+    "token": "jwt_token_here"
+  }
+}
+
+Đăng ký:
+POST /api/auth/register
+Content-Type: application/json
+Body: {
+  "username": "string",
+  "password": "string",
+  "email": "string",
+  "fullName": "string"
+}
+Response: {
+  "success": true,
+  "message": "Đăng ký thành công. Vui lòng kiểm tra email để xác thực tài khoản."
+}
+
+Xác thực Email:
+GET /api/auth/verify-email?token=verification_token
+Response: Redirect to success/error page
+
+Gửi lại email xác thực:
+POST /api/auth/resend-verification
+Content-Type: application/json
+Body: {
+  "email": "user@example.com"
+}
+
+Kiểm tra thông tin:
+GET /api/auth/check-username?username=testuser
+GET /api/auth/check-email?email=test@example.com
+GET /api/auth/me
+GET /api/auth/session-info
+
+Đăng xuất:
+POST /api/auth/logout
+
+Test endpoints:
+GET /api/auth/test
+POST /api/auth/test-login
+GET /api/auth/set-test-token?username=xxx
+
+================================================================
+🛍️ 2. PRODUCT API (/api/products)
+================================================================
+
+Lấy danh sách sản phẩm:
+GET /api/products?page=0&sort=price_asc
+GET /api/products?page=0&sort=price_desc
+GET /api/products?page=0&sort=name_asc
+
+Tìm kiếm sản phẩm:
+GET /api/products/search?name=laptop&page=0&sort=price_asc
+
+Lọc theo danh mục:
+GET /api/products/category/1?page=0&sort=price_asc
+
+Chi tiết sản phẩm:
+GET /api/products/1
+Response: {
+  "success": true,
+  "data": {
+    "id": 1,
+    "name": "Laptop Gaming",
+    "price": 15000000,
+    "stock": 10,
+    "description": "Mô tả sản phẩm",
+    "imageUrl": "image.jpg",
+    "category": {...}
+  }
+}
+
+Sản phẩm liên quan:
+GET /api/products/1/related
+
+================================================================
+🛒 3. CART & CHECKOUT
+================================================================
+
+Cart Management (Frontend JavaScript):
+// Thêm vào giỏ hàng
+window.cartService.addItem(product, quantity);
+
+// Cập nhật số lượng
+window.cartService.updateItem(productId, quantity);
+
+// Xóa khỏi giỏ hàng
+window.cartService.removeItem(productId);
+
+// Lấy giỏ hàng
+const cart = window.cartService.getCart();
+
+// Kiểm tra tồn kho
+const validation = await window.cartService.validateStock();
+
+Checkout Process:
+POST /api/payment/momo/create
+Content-Type: application/json
+Body: {
+  "totalAmount": 1500000,
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2,
+      "price": 750000,
+      "productName": "Laptop Gaming"
+    }
+  ],
+  "customerInfo": "{\"fullName\":\"Nguyễn Văn A\",\"phone\":\"0123456789\",\"email\":\"user@example.com\",\"address\":\"123 Đường ABC\"}",
+  "shippingName": "Nguyễn Văn A",
+  "shippingPhone": "0123456789",
+  "shippingAddress": "123 Đường ABC",
+  "promotionCode": "DISCOUNT10",
+  "discountAmount": 150000
+}
+Response: {
+  "success": true,
+  "data": {
+    "payUrl": "https://test-payment.momo.vn/...",
+    "orderId": "ORDER_123456"
+  }
+}
+
+================================================================
+💳 4. PAYMENT API (/api/payment)
+================================================================
+
+Tạo thanh toán MoMo:
+POST /api/payment/momo/create
+
+Lấy thông tin đơn hàng:
+GET /api/payment/order/123
+GET /api/payment/order/123/payment
+
+MoMo Webhook:
+POST /payment/momo/notify
+GET /payment/momo/return
+
+================================================================
+📦 5. ORDER API (/api/user/orders)
+================================================================
+
+Lấy danh sách đơn hàng:
+GET /api/user/orders?page=0&size=10
+Response: {
+  "success": true,
+  "data": {
+    "content": [...],
+    "totalElements": 25,
+    "totalPages": 3
+  }
+}
+
+Chi tiết đơn hàng:
+GET /api/user/orders/ORDER_123456
+
+Lọc theo trạng thái:
+GET /api/user/orders/status/PENDING?page=0&size=10
+GET /api/user/orders/status/COMPLETED?page=0&size=10
+
+Hủy đơn hàng:
+PUT /api/user/orders/ORDER_123456/cancel
+
+================================================================
+❤️ 6. WISHLIST API (/api/wishlist)
+================================================================
+
+Lấy danh sách yêu thích:
+GET /api/wishlist
+
+Thêm vào yêu thích:
+POST /api/wishlist/1
+
+Xóa khỏi yêu thích:
+DELETE /api/wishlist/1
+
+Kiểm tra trạng thái:
+GET /api/wishlist/check/1
+Response: {
+  "success": true,
+  "data": true  // true = có trong wishlist
+}
+
+Số lượng yêu thích:
+GET /api/wishlist/count
+
+Xóa toàn bộ:
+DELETE /api/wishlist/clear
+
+================================================================
+💯 7. PROMOTION API (/api/user/promotions)
+================================================================
+
+Lấy mã giảm giá khả dụng:
+GET /api/user/promotions/available?orderAmount=1000000
+
+Áp dụng mã giảm giá:
+POST /api/user/promotions/apply
+Content-Type: application/json
+Body: {
+  "promotionCode": "DISCOUNT10",
+  "orderAmount": 1000000
+}
+
+Kiểm tra mã giảm giá:
+POST /api/user/promotions/validate
+Content-Type: application/json
+Body: {
+  "promotionCode": "DISCOUNT10",
+  "orderAmount": 1000000
+}
+
+Chi tiết mã giảm giá:
+GET /api/user/promotions/detail/DISCOUNT10
+
+================================================================
+❓ 8. FAQ API (/api/faq)
+================================================================
+
+Lấy danh mục FAQ:
+GET /api/faq/categories
+
+Lấy tất cả FAQ:
+GET /api/faq
+
+FAQ theo danh mục:
+GET /api/faq/category/1
+
+Tìm kiếm FAQ:
+GET /api/faq/search?q=thanh toán
+GET /api/faq/category/1/search?q=thanh toán
+
+FAQ phổ biến:
+GET /api/faq/popular
+
+Thống kê FAQ:
+GET /api/faq/stats
+
+================================================================
+👤 9. USER PROFILE API (/user)
+================================================================
+
+Thông tin cá nhân:
+GET /user/profile/data
+
+Test endpoint:
+GET /user/profile/test
+
+================================================================
+⚙️ 10. ADMIN API (/api/admin)
+================================================================
+
+Products Management:
+GET /api/admin/products?page=0
+GET /api/admin/products/1
+GET /api/admin/products/search?name=laptop&page=0
+GET /api/admin/products/category/1?page=0
+POST /api/admin/products
+PUT /api/admin/products/1
+DELETE /api/admin/products/1
+
+Categories Management:
+GET /api/admin/categories
+GET /api/admin/categories/1
+POST /api/admin/categories
+PUT /api/admin/categories/1
+DELETE /api/admin/categories/1
+
+Orders Management:
+GET /admin/orders/api/list?status=PENDING&page=0&size=10
+GET /admin/orders/api/123
+PUT /admin/orders/api/123/status
+
+Users Management:
+GET /api/admin/users?page=0&size=10
+GET /api/admin/users/1
+PUT /api/admin/users/1/status
+
+================================================================
+🔧 11. RESPONSE FORMAT
+================================================================
+
+Success Response:
+{
+  "success": true,
+  "message": "Thành công",
+  "data": {...}
+}
+
+Error Response:
+{
+  "success": false,
+  "message": "Lỗi xảy ra",
+  "data": null
+}
+
+Pagination Response:
+{
+  "success": true,
+  "data": {
+    "content": [...],
+    "totalElements": 100,
+    "totalPages": 10,
+    "size": 10,
+    "number": 0
+  }
+}
+
+================================================================
+🚀 12. FRONTEND INTEGRATION EXAMPLES
+================================================================
+
+JavaScript Examples:
+
+// Đăng nhập
+async function login(username, password) {
+  const response = await fetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password })
+  });
+  return await response.json();
+}
+
+// Lấy sản phẩm
+async function getProducts(page = 0, sort = '') {
+  const response = await fetch(`/api/products?page=${page}&sort=${sort}`);
+  return await response.json();
+}
+
+// Thêm vào giỏ hàng (Frontend)
+window.cartService.addItem(product, quantity);
+
+// Thanh toán
+async function createPayment(paymentData) {
+  const response = await fetch('/api/payment/momo/create', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(paymentData)
+  });
+  return await response.json();
+}
+
+// Wishlist
+async function addToWishlist(productId) {
+  const response = await fetch(`/api/wishlist/${productId}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' }
+  });
+  return await response.json();
+}
+
+// Orders
+async function getUserOrders(page = 0, size = 10) {
+  const response = await fetch(`/api/user/orders?page=${page}&size=${size}`);
+  return await response.json();
+}
+
+// Promotions
+async function getAvailablePromotions(orderAmount) {
+  const response = await fetch(`/api/user/promotions/available?orderAmount=${orderAmount}`);
+  return await response.json();
+}
+
+// FAQ
+async function getFaqs() {
+  const response = await fetch('/api/faq');
+  return await response.json();
+}
+
+================================================================
+📝 13. AUTHENTICATION & SECURITY
+================================================================
+
+- Session-based: Sử dụng HttpSession
+- JWT Token: Cho API calls
+- CORS: Enabled cho tất cả origins
+- Headers: Content-Type: application/json
+- Session timeout: 30 minutes
+- Cookie max-age: 1800 seconds
+
+================================================================
+🎯 14. QUAN TRỌNG
+================================================================
+
+1. Base URL: http://localhost:8080
+2. Port: 8080
+3. CORS: Enabled
+4. Session: Required cho user operations
+5. Error Handling: Tất cả API đều trả về format chuẩn
+6. Pagination: Hỗ trợ page, size parameters
+7. Sorting: Hỗ trợ sort parameters
+8. Search: Hỗ trợ tìm kiếm với keyword
+9. File Upload: Hỗ trợ upload ảnh sản phẩm (max 10MB)
+10. MoMo Payment: Tích hợp thanh toán MoMo test environment
+
+================================================================
+📊 15. DATABASE ENTITIES
+================================================================
+
+- users: Thông tin người dùng
+- products: Sản phẩm
+- categories: Danh mục sản phẩm
+- orders: Đơn hàng
+- order_items: Chi tiết đơn hàng
+- payments: Thanh toán
+- cart_items: Giỏ hàng
+- wishlist: Danh sách yêu thích
+- promotions: Khuyến mãi
+- faq: Câu hỏi thường gặp
+- faq_categories: Danh mục FAQ
+
+================================================================
+🔧 16. CONFIGURATION
+================================================================
+
+Database: MySQL 8.0
+- Host: localhost:3306
+- Database: electronic_store
+- Username: root
+- Password: 123456
+
+Email: Gmail SMTP
+- Host: smtp.gmail.com:587
+- Username: ngohoanga312@gmail.com
+- Password: pnvxlfbtkeehcdan
+
+MoMo Payment (Test):
+- Partner Code: MOMOBKUN20180529
+- Access Key: klm05TvNBzhg7h7j
+- Secret Key: at67qH6mk8w5Y1nAyMoYKMWACiEi2bsa
+- Endpoint: https://test-payment.momo.vn/v2/gateway/api/create
+
+================================================================
+📱 17. FRONTEND PAGES
+================================================================
+
+User Pages:
+- /auth/login - Đăng nhập
+- /auth/register - Đăng ký
+- /user/home - Trang chủ
+- /user/products - Sản phẩm
+- /user/products/{id} - Chi tiết sản phẩm
+- /user/cart - Giỏ hàng
+- /user/checkout - Thanh toán
+- /user/orders - Lịch sử đơn hàng
+- /user/wishlist - Danh sách yêu thích
+- /user/profile - Thông tin cá nhân
+- /user/faq - FAQ
+- /user/contact - Liên hệ
+
+Admin Pages:
+- /admin/dashboard - Dashboard
+- /admin/products - Quản lý sản phẩm
+- /admin/categories - Quản lý danh mục
+- /admin/orders - Quản lý đơn hàng
+- /admin/users - Quản lý người dùng
+- /admin/promotions - Quản lý khuyến mãi
+- /admin/faq - Quản lý FAQ
+- /admin/settings - Cài đặt
+
+================================================================
+✅ 18. TESTING ENDPOINTS
+================================================================
+
+Health Check:
+GET /api/auth/test
+POST /api/auth/test-login
+
+Session Info:
+GET /api/auth/session-info
+
+User Profile Test:
+GET /user/profile/test
+
+Admin Layout:
+GET /admin/layout
+GET /user/layout
+
+================================================================
+📋 19. COMMON PARAMETERS
+================================================================
+
+Pagination:
+- page: Số trang (default: 0)
+- size: Kích thước trang (default: 10)
+
+Sorting:
+- sort: Sắp xếp (price_asc, price_desc, name_asc, name_desc)
+
+Search:
+- name: Tên sản phẩm
+- q: Từ khóa tìm kiếm
+
+Filter:
+- status: Trạng thái đơn hàng
+- categoryId: ID danh mục
+- paymentStatus: Trạng thái thanh toán
+
+================================================================
+🎉 20. COMPLETION
+================================================================
+
+Đây là danh sách đầy đủ các API endpoints mà frontend có thể sử dụng để tích hợp với backend SneakerHouse!
+
+Tổng cộng: 50+ API endpoints
+Bao gồm: Authentication, Products, Orders, Payments, Wishlist, Promotions, FAQ, Admin
+Hỗ trợ: CRUD operations, Search, Filter, Pagination, Sorting
+Tích hợp: MoMo Payment, Email verification, File upload
+
+================================================================
+📞 SUPPORT
+================================================================
+
+Email: info@sneakerhouse.com
+Địa chỉ: Trường Đại học Tài Nguyên và Môi trường Hà Nội
+Hotline: 0123 456 789
+
+================================================================
+© 2025 SneakerHouse. All rights reserved.
+================================================================
+

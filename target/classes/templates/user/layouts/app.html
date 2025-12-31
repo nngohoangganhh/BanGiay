@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Electronic Store - Premium Electronics</title>
+    <title>SneakerHouse - Premium Sneakers</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body class="premium-theme">
 <!-- Navigation -->
-<nav class="navbar navbar-expand-lg premium-navbar">
+<nav class="navbar navbar-expand-lg premium-navbar glass-navbar">
     <div class="container">
         <a class="navbar-brand premium-brand" href="/user/home">
-            <div class="brand-icon">
-                <i class="fas fa-bolt"></i>
+            <div class="brand-icon floating-icon">
+                <i class="fas fa-shoe-prints"></i>
             </div>
             <div class="brand-text">
-                <span class="brand-name">ElectroTech</span>
-                <span class="brand-subtitle">Premium Electronics</span>
+                <span class="brand-name gradient-text">SneakerHouse</span>
+                <span class="brand-subtitle">Premium Sneakers</span>
             </div>
         </a>
 
@@ -32,30 +34,30 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
             <div class="navbar-nav premium-nav me-auto ms-5">
-                <a class="nav-link premium-nav-link" href="/user/products">
-                    <i class="fas fa-microchip me-2"></i>Sản phẩm
+                <a class="nav-link premium-nav-link hover-glow" href="/user/products">
+                    <i class="fas fa-shoe-prints me-2"></i>Sneakers
                 </a>
-                <a class="nav-link premium-nav-link" href="/user/contact">
+                <a class="nav-link premium-nav-link hover-glow" href="/user/contact">
                     <i class="fas fa-headset me-2"></i>Hỗ trợ
                 </a>
             </div>
 
             <div class="navbar-nav premium-actions ms-auto">
                 <a class="nav-link premium-action-link position-relative me-3" href="/user/cart">
-                    <div class="action-icon">
+                    <div class="action-icon pulse-on-hover">
                         <i class="fas fa-shopping-bag"></i>
-                        <span id="cartCounter" class="action-badge" style="display: none;">0</span>
+                        <span id="cartCounter" class="action-badge bounce-badge" style="display: none;">0</span>
                     </div>
                 </a>
                 <a class="nav-link premium-action-link position-relative me-3" href="/user/wishlist">
-                    <div class="action-icon">
+                    <div class="action-icon pulse-on-hover">
                         <i class="fas fa-heart"></i>
-                        <span id="wishlistCounter" class="action-badge" style="display: none;">0</span>
+                        <span id="wishlistCounter" class="action-badge bounce-badge" style="display: none;">0</span>
                     </div>
                 </a>
                 <div class="nav-item dropdown">
                     <a class="nav-link premium-user-dropdown" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
-                        <div class="user-avatar">
+                        <div class="user-avatar floating-avatar">
                             <i class="fas fa-user"></i>
                         </div>
                     </a>
@@ -118,7 +120,7 @@
             <div class="col-lg-3 col-md-6 mb-4">
                 <div class="mb-3">
                     <h5 class="text-white">
-                        <i class="fas fa-laptop me-2 text-primary"></i>Electronic Store
+                        <i class="fas fa-shoe-prints me-2 text-primary"></i>SneakerHouse
                     </h5>
                     <p class="text-muted small">
                         Chuyên cung cấp phụ kiện máy tính chính hãng với chất lượng tốt nhất và giá cả hợp lý.
@@ -138,7 +140,7 @@
                     </li>
                     <li class="mb-2">
                         <a href="/user/products" class="text-muted text-decoration-none hover-link">
-                            <i class="fas fa-box me-2"></i>Sản phẩm
+                            <i class="fas fa-shoe-prints me-2"></i>Sneakers
                         </a>
                     </li>
                     <li class="mb-2">
@@ -165,22 +167,22 @@
                 <ul class="list-unstyled">
                     <li class="mb-2">
                         <a href="#" class="text-muted text-decoration-none hover-link">
-                            <i class="fas fa-shipping-fast me-2"></i>Giao hàng nhanh
+                            <i class="fas fa-shipping-fast me-2"></i>Giao nhanh toàn quốc
                         </a>
                     </li>
                     <li class="mb-2">
                         <a href="#" class="text-muted text-decoration-none hover-link">
-                            <i class="fas fa-shield-alt me-2"></i>Bảo hành chính hãng
+                            <i class="fas fa-shield-alt me-2"></i>Hàng chính hãng 100%
                         </a>
                     </li>
                     <li class="mb-2">
                         <a href="#" class="text-muted text-decoration-none hover-link">
-                            <i class="fas fa-headset me-2"></i>Hỗ trợ 24/7
+                            <i class="fas fa-headset me-2"></i>Tư vấn sizing 24/7
                         </a>
                     </li>
                     <li class="mb-2">
                         <a href="#" class="text-muted text-decoration-none hover-link">
-                            <i class="fas fa-undo me-2"></i>Đổi trả dễ dàng
+                            <i class="fas fa-undo me-2"></i>Đổi size trong 7 ngày
                         </a>
                     </li>
                 </ul>
@@ -192,7 +194,11 @@
                 <ul class="list-unstyled">
                     <li class="mb-2">
                         <i class="fas fa-map-marker-alt me-2 text-primary"></i>
-                        <span class="text-muted">123 Đường ABC, Quận XYZ, TP.HCM</span>
+                        <a href="https://maps.google.com/?q=Trường+Đại+học+Tài+Nguyên+và+Môi+trường+Hà+Nội" 
+                           target="_blank" 
+                           class="text-muted text-decoration-none hover-link">
+                            Trường Đại học Tài Nguyên và Môi trường Hà Nội
+                        </a>
                     </li>
                     <li class="mb-2">
                         <i class="fas fa-phone me-2 text-primary"></i>
@@ -200,7 +206,7 @@
                     </li>
                     <li class="mb-2">
                         <i class="fas fa-envelope me-2 text-primary"></i>
-                        <a href="mailto:info@electronicstore.com" class="text-muted text-decoration-none hover-link">info@electronicstore.com</a>
+                        <a href="mailto:info@sneakerhouse.com" class="text-muted text-decoration-none hover-link">info@sneakerhouse.com</a>
                     </li>
                     <li class="mb-2">
                         <i class="fas fa-clock me-2 text-primary"></i>
@@ -232,12 +238,34 @@
             </div>
         </div>
 
+        <!-- Mini Map Section -->
+        <div class="row mt-4 pt-4 border-top border-secondary">
+            <div class="col-12 mb-4">
+                <h6 class="text-white mb-3 text-center">
+                    <i class="fas fa-map-marked-alt me-2"></i>
+                    Vị trí cửa hàng
+                </h6>
+                <div class="mini-map-container" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5522.431015472753!2d105.75986217663467!3d21.047048580606855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x313454c3ce577141%3A0xb1a1ac92701777bc!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBUw6BpIG5ndXnDqm4gdsOgIE3DtGkgdHLGsOG7nW5nIEjDoCBO4buZaQ!5e1!3m2!1svi!2s!4v1760974966019!5m2!1svi!2s"
+                        width="100%"
+                        height="200"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="SneakerHouse - Trường Đại học Tài Nguyên và Môi trường Hà Nội">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
         <!-- Footer Bottom -->
         <div class="row mt-4 pt-4 border-top border-secondary">
             <div class="col-md-8 mb-2">
                 <p class="text-muted mb-0">
                     <small>
-                        © 2025 Electronic Store. All rights reserved. |
+                        © 2025 SneakerHouse. All rights reserved. |
                         <a href="#" class="text-muted text-decoration-none hover-link">Điều khoản sử dụng</a> |
                         <a href="#" class="text-muted text-decoration-none hover-link">Chính sách bảo mật</a>
                     </small>
@@ -246,7 +274,7 @@
             <div class="col-md-4 text-md-end">
                 <p class="text-muted mb-0">
                     <small>
-                        <i class="fas fa-heart text-danger"></i> Developed with love by Electronic Store Team
+                        <i class="fas fa-heart text-danger"></i> Developed with love by SneakerHouse Team
                     </small>
                 </p>
             </div>
@@ -257,39 +285,79 @@
 <style>
     /* Premium Theme Root Variables */
     :root {
-        --neutral-900: #121212;
-        --neutral-700: #2E2E2E;
-        --neutral-500: #9E9E9E;
-        --neutral-200: #E0E0E0;
-        --neutral-50: #FAFAFA;
+        --neutral-900: #0f172a; /* slate-900 */
+        --neutral-700: #334155; /* slate-700 */
+        --neutral-500: #64748b; /* slate-500 */
+        --neutral-200: #e2e8f0; /* slate-200 */
+        --neutral-50: #f8fafc;  /* slate-50 */
         --white: #FFFFFF;
-        --accent-primary: #3B82F6;
-        --accent-secondary: #8B5CF6;
-        --gradient-primary: linear-gradient(135deg, #3B82F6, #8B5CF6);
+        --accent-primary: #ef4444; /* red-500 for sneaker vibe */
+        --accent-secondary: #111827; /* gray-900 */
+        --gradient-primary: linear-gradient(135deg, #ef4444, #111827);
+        --gradient-secondary: linear-gradient(135deg, #f97316, #dc2626);
+        --gradient-accent: linear-gradient(135deg, #fbbf24, #f59e0b);
+        --glass-bg: rgba(255, 255, 255, 0.1);
+        --glass-border: rgba(255, 255, 255, 0.2);
+        --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+        --shadow-medium: 0 16px 64px rgba(0, 0, 0, 0.15);
+        --shadow-strong: 0 24px 96px rgba(0, 0, 0, 0.2);
     }
 
     /* Global Premium Theme */
     .premium-theme {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        background: linear-gradient(180deg, var(--neutral-50) 0%, #F8FAFC 100%);
+        font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);
+        background-attachment: fixed;
         color: var(--neutral-900);
         line-height: 1.6;
         font-weight: 400;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .premium-theme::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 80%, rgba(239, 68, 68, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: -1;
     }
 
     /* Premium Navigation */
     .premium-navbar {
-        background: var(--white);
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-        border-bottom: 1px solid var(--neutral-200);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         padding: 1rem 0;
-        position: sticky;
+        position: fixed;
         top: 0;
+        left: 0;
+        right: 0;
         z-index: 1000;
-        backdrop-filter: blur(10px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .premium-navbar.scrolled {
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 16px 64px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(25px);
+    }
+
+    .glass-navbar {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .premium-brand {
@@ -308,7 +376,33 @@
         align-items: center;
         justify-content: center;
         margin-right: 12px;
-        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .brand-icon::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+    }
+
+    .brand-icon:hover::before {
+        left: 100%;
+    }
+
+    .floating-icon {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
     }
 
     .brand-icon i {
@@ -324,9 +418,19 @@
 
     .brand-name {
         font-size: 20px;
-        font-weight: 700;
+        font-weight: 800;
         color: var(--neutral-900);
         letter-spacing: -0.025em;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradient-shift 3s ease-in-out infinite;
+    }
+
+    @keyframes gradient-shift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
     }
 
     .brand-subtitle {
@@ -342,21 +446,44 @@
         color: var(--neutral-700) !important;
         font-weight: 500;
         padding: 8px 16px !important;
-        border-radius: 8px;
+        border-radius: 12px;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         position: relative;
+        overflow: hidden;
+    }
+
+    .premium-nav-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: var(--gradient-primary);
+        opacity: 0.1;
+        transition: left 0.3s ease;
+        z-index: -1;
+    }
+
+    .premium-nav-link:hover::before {
+        left: 0;
     }
 
     .premium-nav-link:hover {
         color: var(--accent-primary) !important;
-        background: rgba(59, 130, 246, 0.08);
-        transform: translateY(-1px);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(239, 68, 68, 0.2);
     }
 
     .premium-nav-link.active {
         color: var(--accent-primary) !important;
-        background: rgba(59, 130, 246, 0.12);
+        background: rgba(239, 68, 68, 0.1);
         font-weight: 600;
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.2);
+    }
+
+    .hover-glow:hover {
+        text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
     }
 
     /* Premium Actions */
@@ -379,17 +506,29 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--neutral-50);
-        border-radius: 8px;
-        border: 1px solid var(--neutral-200);
-        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     }
 
     .action-icon:hover {
-        background: var(--white);
+        background: rgba(255, 255, 255, 1);
         border-color: var(--accent-primary);
-        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
-        transform: translateY(-1px);
+        box-shadow: 0 8px 32px rgba(239, 68, 68, 0.3);
+        transform: translateY(-3px) scale(1.05);
+    }
+
+    .pulse-on-hover:hover {
+        animation: pulse 0.6s ease-in-out;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
     }
 
     .action-icon i {
@@ -416,7 +555,18 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.5);
+        border: 2px solid white;
+    }
+
+    .bounce-badge {
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-3px); }
+        60% { transform: translateY(-2px); }
     }
 
     /* Premium User Dropdown */
@@ -432,12 +582,18 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.3s ease;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.3);
     }
 
     .user-avatar:hover {
-        transform: scale(1.05);
-        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 8px 32px rgba(239, 68, 68, 0.5);
+    }
+
+    .floating-avatar {
+        animation: float 4s ease-in-out infinite;
     }
 
     .user-avatar i {
@@ -484,7 +640,47 @@
     .premium-main {
         flex: 1;
         padding: 0;
-        background: var(--neutral-50);
+        background: transparent;
+        margin-top: 80px;
+        position: relative;
+    }
+
+    /* Floating Particles */
+    .floating-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--gradient-primary);
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: float-up linear infinite;
+    }
+
+    @keyframes float-up {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 0.6;
+        }
+        90% {
+            opacity: 0.6;
+        }
+        100% {
+            transform: translateY(-100px) rotate(360deg);
+            opacity: 0;
+        }
     }
 
     /* Mobile Responsive */
@@ -645,7 +841,7 @@
     .skeleton-content {
         width: 100%;
         padding: 40px 0 60px;
-        background: linear-gradient(135deg, #FAFAFA 0%, #F8FAFC 100%);
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
     }
 
     /* Simple breadcrumb skeleton */
@@ -659,7 +855,7 @@
     .skeleton-breadcrumb-dot {
         width: 8px;
         height: 8px;
-        background: linear-gradient(90deg, #E0E0E0 25%, #F0F0F0 50%, #E0E0E0 75%);
+        background: linear-gradient(90deg, #ff6b35 25%, #f0f0f0 50%, #ff6b35 75%);
         background-size: 200% 100%;
         animation: skeleton-loading 1.5s infinite;
         border-radius: 50%;
@@ -679,7 +875,7 @@
     }
 
     .skeleton-block {
-        background: linear-gradient(90deg, #E0E0E0 25%, #F0F0F0 50%, #E0E0E0 75%);
+        background: linear-gradient(90deg, #ff6b35 25%, #f0f0f0 50%, #ff6b35 75%);
         background-size: 200% 100%;
         animation: skeleton-loading 1.5s infinite;
         border-radius: 8px;
@@ -771,6 +967,7 @@
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="/js/auth.js"></script>
 <script src="/js/CartService.js"></script>
 <script src="/js/cart.js"></script>
@@ -800,12 +997,22 @@
     document.addEventListener('DOMContentLoaded', function() {
         console.log('Initializing user layout...');
 
+        // Initialize AOS animations
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
         // Initialize Bootstrap dropdown
         const dropdownElementList = document.querySelectorAll('.dropdown-toggle');
         const dropdownList = [...dropdownElementList].map(dropdownToggleEl => new bootstrap.Dropdown(dropdownToggleEl));
 
         // Set active navigation based on current URL
         setActiveNavigation();
+
+        // Add scroll effects
+        addScrollEffects();
 
         console.log('User layout initialized successfully');
     });
@@ -838,6 +1045,50 @@
             }
         }
     }
+
+    // Add scroll effects for navbar
+    function addScrollEffects() {
+        const navbar = document.querySelector('.premium-navbar');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            
+            if (currentScrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Hide/show navbar on scroll
+            if (currentScrollY > lastScrollY && currentScrollY > 200) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollY = currentScrollY;
+        });
+    }
+
+    // Add floating particles effect
+    function createFloatingParticles() {
+        const particleContainer = document.createElement('div');
+        particleContainer.className = 'floating-particles';
+        document.body.appendChild(particleContainer);
+
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particleContainer.appendChild(particle);
+        }
+    }
+
+    // Initialize particles on load
+    window.addEventListener('load', createFloatingParticles);
 </script>
 </body>
 </html>

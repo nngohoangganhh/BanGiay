@@ -189,6 +189,28 @@ public class AdminOrderController {
     }
 
     /**
+     * API: Xóa đơn hàng
+     * DELETE /admin/orders/api/{orderId}
+     */
+    @DeleteMapping("/api/{orderId}")
+    @ResponseBody
+    public ResponseEntity<ApiResponse<String>> deleteOrder(@PathVariable Long orderId) {
+        try {
+            ApiResponse<String> result = adminOrderService.deleteOrder(orderId);
+
+            if (result.isSuccess()) {
+                return ResponseEntity.ok(result);
+            } else {
+                return ResponseEntity.badRequest().body(result);
+            }
+
+        } catch (Exception e) {
+            return ResponseEntity.status(500)
+                    .body(ApiResponse.error("Lỗi server: " + e.getMessage()));
+        }
+    }
+
+    /**
      * API: Test endpoint
      * GET /admin/orders/api/test
      */

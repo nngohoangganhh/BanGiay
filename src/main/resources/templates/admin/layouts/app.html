@@ -3,459 +3,1021 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - Electronic Store</title>
+    <title>Admin Panel - SneakerHouse</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-    <!-- Admin Styles -->
     <style>
-        .admin-body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fc;
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            --secondary-gradient: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            --success-gradient: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            --warning-gradient: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            --danger-gradient: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+            --light-gradient: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 107, 53, 0.2);
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.15);
+            --shadow-heavy: 0 15px 50px rgba(0, 0, 0, 0.2);
+            --text-primary: #2c3e50;
+            --text-secondary: #495057;
+            --text-muted: #6c757d;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
         }
 
-        /* Top Navbar */
-        .navbar {
-            z-index: 1000;
-            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,107,53,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.8;
+            z-index: -1;
+            pointer-events: none;
         }
 
         /* Sidebar */
         .sidebar {
             position: fixed;
-            top: 56px;
+            top: 0;
             left: 0;
-            width: 250px;
-            height: calc(100vh - 56px);
-            background: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
-            transition: transform 0.3s ease;
-            z-index: 999;
+            height: 100vh;
+            width: 280px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
             overflow-y: auto;
+            box-shadow: var(--shadow-medium);
         }
 
-        .sidebar-collapsed {
-            transform: translateX(-250px);
+        .sidebar.collapsed {
+            width: 80px;
         }
 
         .sidebar-header {
-            padding: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(255, 107, 53, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-brand:hover {
+            transform: scale(1.05);
+            color: var(--text-primary);
+        }
+
+        .sidebar-brand i {
+            font-size: 2rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
         }
 
         .sidebar-nav {
             padding: 1rem 0;
         }
 
-        .sidebar .nav-link {
-            color: rgba(255, 255, 255, 0.8);
-            padding: 0.75rem 1.5rem;
-            border: none;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: block;
+        .nav-item {
+            margin: 0.5rem 1rem;
         }
 
-        .sidebar .nav-link:hover,
-        .sidebar .nav-link.active {
-            color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-left: 3px solid #ffffff;
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin: 0.5rem 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            transition: left 0.3s ease;
+            z-index: -1;
+            border-radius: 15px;
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            left: 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+            transform: translateX(5px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .nav-link i {
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .nav-link:hover i {
+            transform: scale(1.1);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active i {
+            color: var(--text-primary);
+        }
+
+        .nav-text {
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar.collapsed .nav-text {
+            opacity: 0;
+            width: 0;
+        }
+
+        .sidebar.collapsed .nav-link {
+            justify-content: center;
+            padding: 1rem;
         }
 
         /* Main Content */
         .main-content {
-            margin-left: 250px;
-            margin-top: 56px;
-            transition: margin-left 0.3s ease;
-            min-height: calc(100vh - 56px);
+            margin-left: 280px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
         }
 
-        .main-content-expanded {
-            margin-left: 0;
+        .main-content.expanded {
+            margin-left: 80px;
         }
 
-        /* Cards */
-        .card {
-            border: none;
-            border-radius: 0.35rem;
-            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        /* Top Bar */
+        .topbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: var(--shadow-soft);
         }
 
-        .card-header {
-            background-color: #f8f9fc;
-            border-bottom: 1px solid #e3e6f0;
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.75rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--primary-gradient);
+            transform: scale(1.1);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .page-title {
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #2c3e50, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            color: var(--text-primary);
+            width: 300px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.3);
+            width: 400px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus + .search-icon {
+            color: var(--primary-gradient);
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 2rem;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .sidebar {
-                transform: translateX(-250px);
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
             }
 
             .main-content {
                 margin-left: 0;
             }
 
-            .sidebar.show {
-                transform: translateX(0);
+            .search-input {
+                width: 200px;
             }
+
+            .search-input:focus {
+                width: 250px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-gradient);
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Page Content */
+        #pageContent {
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            color: var(--text-primary);
+        }
+
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-success {
+            background: var(--success-gradient);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-warning {
+            background: var(--warning-gradient);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger {
+            background: var(--danger-gradient);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        /* Tables */
+        .table {
+            color: var(--text-primary);
+        }
+
+        .table th {
+            border-color: var(--glass-border);
+            background: rgba(255, 107, 53, 0.05);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table td {
+            border-color: var(--glass-border);
+            color: var(--text-secondary);
+        }
+
+        /* Forms */
+        .form-control {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #ff6b35;
+            color: var(--text-primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.3);
+        }
+
+        .form-label {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Alerts */
+        .alert {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            color: var(--text-primary);
+            backdrop-filter: blur(20px);
+        }
+
+        .alert-success {
+            border-left: 4px solid #4ade80;
+        }
+
+        .alert-warning {
+            border-left: 4px solid #fbbf24;
+        }
+
+        .alert-danger {
+            border-left: 4px solid #f87171;
+        }
+
+        .alert-info {
+            border-left: 4px solid #60a5fa;
+        }
+
+        /* Badges */
+        .badge {
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: var(--primary-gradient);
+        }
+
+        .badge-success {
+            background: var(--success-gradient);
+        }
+
+        .badge-warning {
+            background: var(--warning-gradient);
+        }
+
+        .badge-danger {
+            background: var(--danger-gradient);
+        }
+
+        /* Modals */
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .btn-close {
+            filter: invert(1);
         }
     </style>
 </head>
-<body class="admin-body">
-<!-- Top Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="topNavbar">
-    <div class="container-fluid">
-        <!-- Sidebar Toggle -->
-        <button class="btn btn-outline-light me-3" type="button" id="sidebarToggle">
-            <i class="fas fa-bars"></i>
-        </button>
-
-        <!-- Brand -->
-        <a class="navbar-brand" href="#">
-            <i class="fas fa-shield-alt me-2"></i>Admin Panel
-        </a>
-
-        <!-- User Info & Actions -->
-        <div class="navbar-nav ms-auto">
-            <div class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown"
-                   role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fas fa-user-circle me-2"></i>
-                    <span id="adminUsername">Admin</span>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="/admin/dashboard" class="sidebar-brand">
+                <i class="fas fa-shoe-prints"></i>
+                <span class="nav-text">SneakerHouse</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-nav">
+            <div class="nav-item">
+                <a href="/admin/dashboard" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span class="nav-text">Dashboard</span>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                    <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
-                    <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="#" id="logoutBtn">
-                        <i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-                </ul>
             </div>
+            
+            <div class="nav-item">
+                <a href="/admin/products" class="nav-link" data-page="products">
+                    <i class="fas fa-box"></i>
+                    <span class="nav-text">Sản phẩm</span>
+                </a>
+    </div>
+            
+            <div class="nav-item">
+                <a href="/admin/categories" class="nav-link" data-page="categories">
+                    <i class="fas fa-tags"></i>
+                    <span class="nav-text">Danh mục</span>
+                </a>
+    </div>
+
+            <div class="nav-item">
+                <a href="/admin/orders" class="nav-link" data-page="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="nav-text">Đơn hàng</span>
+                </a>
+            </div>
+            
+            <div class="nav-item">
+                <a href="/admin/users" class="nav-link" data-page="users">
+                    <i class="fas fa-users"></i>
+                    <span class="nav-text">Người dùng</span>
+                </a>
+            </div>
+            
+            <div class="nav-item">
+                <a href="/admin/promotions" class="nav-link" data-page="promotions">
+                    <i class="fas fa-percent"></i>
+                    <span class="nav-text">Khuyến mãi</span>
+                </a>
+            </div>
+            
+            <div class="nav-item">
+                <a href="/admin/faq" class="nav-link" data-page="faq">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="nav-text">FAQ</span>
+                </a>
+            </div>
+            
+             <div class="nav-item">
+                  <a href="/admin/settings" class="nav-link" data-page="settings">
+                      <i class="fas fa-cog"></i>
+                      <span class="nav-text">Cài đặt</span>
+                  </a>
+             </div>
+            
+            <div class="nav-item mt-4">
+                <a href="/user/home" class="nav-link" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span class="nav-text">Xem Website</span>
+                </a>
+            </div>
+            
+            <div class="nav-item">
+                <a href="#" class="nav-link" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="nav-text">Đăng xuất</span>
+                </a>
         </div>
     </div>
 </nav>
 
-<!-- Sidebar -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <h5 class="text-white mb-0">
-            <i class="fas fa-laptop me-2"></i>Electronic Store
-        </h5>
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Tìm kiếm..." id="globalSearch">
     </div>
 
-    <nav class="sidebar-nav">
-        <ul class="nav flex-column">
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/dashboard" data-page="dashboard">
-                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/categories" data-page="categories">
-                    <i class="fas fa-tags me-2"></i>Quản lý Danh mục
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/products" data-page="products">
-                    <i class="fas fa-box me-2"></i>Quản lý Sản phẩm
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/orders" data-page="orders">
-                    <i class="fas fa-shopping-cart me-2"></i>Quản lý Đơn hàng
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/users" data-page="users">
-                    <i class="fas fa-users me-2"></i>Quản lý Người dùng
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/promotions" data-page="promotions">
-                    <i class="fas fa-percentage me-2"></i>Quản lý Khuyến mãi
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/reports" data-page="reports">
-                    <i class="fas fa-chart-bar me-2"></i>Báo cáo Thống kê
-                </a>
-            </li>
+                <div class="user-menu dropdown">
+                    <div class="user-avatar dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Thông tin cá nhân</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Cài đặt</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Đăng xuất</a></li>
         </ul>
-    </nav>
+                </div>
+            </div>
 </div>
 
-<!-- Main Content Container -->
-<div class="main-content" id="mainContent">
-    <div class="container-fluid py-4" id="pageContent">
+        <!-- Content Area -->
+        <div class="content-area">
+            <div id="pageContent">
         <!-- Page content will be loaded here -->
+            </div>
     </div>
 </div>
 
-<!-- Scripts -->
+    <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Axios -->
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 <script>
-    // Global Admin Layout Functions
-    window.AdminLayout = {
-        // Initialize layout
-        init() {
-            console.log('=== Initializing AdminLayout components ===');
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
 
-            // Skip auth check for now - focus on UI functionality
-            this.initSidebarToggle();
-            this.initDropdown();
-            this.initUserInfo();
-            this.initLogout();
-            this.initNavigation();
-
-            window.AdminLayoutInitialized = true;
-            console.log('=== AdminLayout initialization complete ===');
-        },
-
-        // Initialize dropdown with hover functionality
-        initDropdown() {
-            const dropdownContainer = document.querySelector('.nav-item.dropdown');
-            const dropdownMenu = document.querySelector('.dropdown-menu');
-
-            if (dropdownContainer && dropdownMenu) {
-                console.log('Found dropdown elements');
-
-                // Show dropdown on mouse enter
-                dropdownContainer.addEventListener('mouseenter', function() {
-                    dropdownMenu.classList.add('show');
-                    console.log('Dropdown shown on hover');
+        // Check Font Awesome loading
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const icons = document.querySelectorAll('.nav-link i');
+                icons.forEach(function(icon) {
+                    if (!icon.style.fontFamily.includes('Font Awesome')) {
+                        console.warn('Font Awesome not loaded for icon:', icon.className);
+                        // Fallback: show text instead of icon
+                        const iconText = getIconText(icon.className);
+                        if (iconText) {
+                            icon.textContent = iconText;
+                            icon.style.fontFamily = 'Arial, sans-serif';
+                        }
+                    }
                 });
+            }, 1000);
+        });
 
-                // Hide dropdown on mouse leave
-                dropdownContainer.addEventListener('mouseleave', function() {
-                    dropdownMenu.classList.remove('show');
-                    console.log('Dropdown hidden on leave');
-                });
-
-                // Keep dropdown open when hovering over menu items
-                dropdownMenu.addEventListener('mouseenter', function() {
-                    dropdownMenu.classList.add('show');
-                });
-
-                dropdownMenu.addEventListener('mouseleave', function() {
-                    dropdownMenu.classList.remove('show');
-                });
-
-            } else {
-                console.error('Dropdown elements not found');
+        // Fallback icon text mapping
+        function getIconText(iconClass) {
+            const iconMap = {
+                'fa-tachometer-alt': '📊',
+                'fa-box': '📦',
+                'fa-tags': '🏷️',
+                'fa-shopping-cart': '🛒',
+                'fa-users': '👥',
+                'fa-percent': '💯',
+                'fa-question-circle': '❓',
+                'fa-cog': '⚙️',
+                'fa-external-link-alt': '🔗',
+                'fa-sign-out-alt': '🚪'
+            };
+            
+            for (const [key, value] of Object.entries(iconMap)) {
+                if (iconClass.includes(key)) {
+                    return value;
+                }
             }
-        },
+            return null;
+        }
 
-        // Sidebar toggle functionality - very simple
-        initSidebarToggle() {
-            const sidebarToggle = document.getElementById('sidebarToggle');
+        // Global Admin Layout Object
+    window.AdminLayout = {
+            currentPage: 'dashboard',
+            sidebarCollapsed: false,
+            
+            init: function() {
+                this.setupEventListeners();
+                this.setActiveNav(this.currentPage);
+            },
+            
+            setupEventListeners: function() {
+                // Sidebar toggle
+                document.getElementById('sidebarToggle').addEventListener('click', () => {
+                    this.toggleSidebar();
+                });
+                
+                // Navigation links: allow real href to navigate, only intercept virtual ones
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        const href = link.getAttribute('href');
+                        const page = link.dataset.page;
+                        if (href && href !== '#' && href.startsWith('/')) {
+                            return; // let browser navigate
+                        }
+                        e.preventDefault();
+                        if (page) {
+                            this.navigateToPage(page);
+                        }
+                    });
+                });
+                
+                // Global search
+                document.getElementById('globalSearch').addEventListener('input', (e) => {
+                    this.handleGlobalSearch(e.target.value);
+                });
+            },
+            
+            toggleSidebar: function() {
             const sidebar = document.getElementById('sidebar');
             const mainContent = document.getElementById('mainContent');
 
-            if (sidebarToggle && sidebar && mainContent) {
-                console.log('Found sidebar toggle elements');
-
-                sidebarToggle.onclick = function() {
-                    console.log('Sidebar toggle clicked (simple)');
-
-                    // Simple toggle for all screen sizes
-                    sidebar.classList.toggle('sidebar-collapsed');
-                    mainContent.classList.toggle('main-content-expanded');
-
-                    console.log('Sidebar classes toggled');
-                };
-
-            } else {
-                console.error('Sidebar toggle elements not found:', {
-                    toggle: !!sidebarToggle,
-                    sidebar: !!sidebar,
-                    mainContent: !!mainContent
+                sidebar.classList.toggle('collapsed');
+                mainContent.classList.toggle('expanded');
+                this.sidebarCollapsed = !this.sidebarCollapsed;
+            },
+            
+            setActiveNav: function(page) {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
                 });
-            }
-        },
-
-        // Load and display user info
-        initUserInfo() {
-            console.log('Initializing user info...');
-            const user = localStorage.getItem('user');
-            if (user) {
-                try {
-                    const userData = JSON.parse(user);
-                    const adminUsernameEl = document.getElementById('adminUsername');
-                    if (adminUsernameEl) {
-                        adminUsernameEl.textContent = userData.fullName || userData.username;
-                        console.log('User info loaded:', userData.fullName || userData.username);
-                    }
-                } catch (e) {
-                    console.error('Error parsing user data:', e);
+                
+                const activeLink = document.querySelector(`[data-page="${page}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
                 }
-            } else {
-                console.log('No user data found - using default');
-            }
-        },
-
-        // Logout functionality
-        initLogout() {
-            console.log('Initializing logout...');
-            const logoutBtn = document.getElementById('logoutBtn');
-            if (logoutBtn) {
-                logoutBtn.onclick = function(e) {
-                    e.preventDefault();
-                    console.log('Logout clicked');
-                    if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
-                        localStorage.removeItem('token');
-                        localStorage.removeItem('user');
-                        delete axios.defaults.headers.common['Authorization'];
-                        alert('Đăng xuất thành công!');
-                        window.location.href = '/auth/login';
-                    }
+                
+                this.currentPage = page;
+            },
+            
+            navigateToPage: function(page) {
+                this.setActiveNav(page);
+                
+                // Update page title
+                const titles = {
+                    'dashboard': 'Dashboard',
+                    'products': 'Quản lý Sản phẩm',
+                    'categories': 'Quản lý Danh mục',
+                    'orders': 'Quản lý Đơn hàng',
+                    'users': 'Quản lý Người dùng',
+                    'promotions': 'Quản lý Khuyến mãi',
+                    'faq': 'Quản lý FAQ',
+                    'settings': 'Cài đặt Hệ thống'
                 };
-                console.log('Logout button initialized');
-            } else {
-                console.error('Logout button not found');
-            }
-        },
-
-        // Check authentication without redirecting immediately
-        checkAuthentication() {
-            const token = localStorage.getItem('token');
-            const user = localStorage.getItem('user');
-
-            // For testing purposes, allow UI to load even without auth
-            if (!token || !user) {
-                console.log('No token or user found - allowing UI to load for testing');
-                return true; // Allow UI to load
-            }
-
-            try {
-                const userData = JSON.parse(user);
-                if (userData.role !== 'ADMIN') {
-                    console.log('User is not admin');
-                    return false;
-                }
-
-                // Set up axios defaults
-                axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-                return true;
-            } catch (e) {
-                console.error('Error parsing user data:', e);
-                return false;
-            }
-        },
-
-        // Navigation handling
-        initNavigation() {
-            console.log('Initializing navigation...');
-            const navLinks = document.querySelectorAll('.sidebar .nav-link');
-            console.log('Found nav links:', navLinks.length);
-
-            navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-
-                    // Remove active class from all links
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    // Add active class to clicked link
-                    this.classList.add('active');
-
-                    const page = this.getAttribute('data-page');
-                    if (page) {
-                        window.AdminLayout.loadPage(page);
-                    }
-                });
-            });
-        },
-
-        // Force initialization (for testing)
-        forceInit() {
-            console.log('=== FORCE INITIALIZATION ===');
-            window.AdminLayoutInitialized = false;
-            this.init();
-        },
-
-        // Load page content
-        loadPage(pageName) {
-            const pageContent = document.getElementById('pageContent');
-            if (pageContent) {
-                pageContent.innerHTML = '<div class="text-center"><i class="fas fa-spinner fa-spin"></i> Đang tải...</div>';
-                console.log(`Loading page: ${pageName}`);
-
-                // Redirect to the actual page
+                
+                document.getElementById('pageTitle').textContent = titles[page] || 'Dashboard';
+                
+                // Load page content
+                this.loadPageContent(page);
+            },
+            
+            loadPageContent: function(page) {
+                const pageContent = document.getElementById('pageContent');
+                
+                // Show loading
+                pageContent.innerHTML = `
+                    <div class="d-flex justify-content-center align-items-center" style="height: 400px;">
+                        <div class="text-center">
+                            <div class="loading-spinner mb-3"></div>
+                            <p class="text-white">Đang tải...</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Simulate page loading
                 setTimeout(() => {
-                    window.location.href = `/admin/${pageName}`;
-                }, 200);
+                    this.renderPageContent(page);
+                }, 500);
+            },
+            
+            renderPageContent: function(page) {
+                const pageContent = document.getElementById('pageContent');
+                
+                const content = {
+                    'dashboard': this.getDashboardContent(),
+                    'products': this.getProductsContent(),
+                    'categories': this.getCategoriesContent(),
+                    'orders': this.getOrdersContent(),
+                    'users': this.getUsersContent(),
+                    'promotions': this.getPromotionsContent(),
+                    'faq': this.getFaqContent(),
+                    'settings': this.getSettingsContent()
+                };
+                
+                pageContent.innerHTML = content[page] || content['dashboard'];
+            },
+            
+            getDashboardContent: function() {
+                return `
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Chào mừng!</strong> Bạn đang ở trang Dashboard. Sử dụng menu bên trái để điều hướng.
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            getProductsContent: function() {
+                return `
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-box me-2"></i>Quản lý Sản phẩm</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Nội dung quản lý sản phẩm sẽ được tải ở đây...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            getCategoriesContent: function() {
+                return `
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-tags me-2"></i>Quản lý Danh mục</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Nội dung quản lý danh mục sẽ được tải ở đây...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            getOrdersContent: function() {
+                return `
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-shopping-cart me-2"></i>Quản lý Đơn hàng</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Nội dung quản lý đơn hàng sẽ được tải ở đây...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            getUsersContent: function() {
+                return `
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-users me-2"></i>Quản lý Người dùng</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Nội dung quản lý người dùng sẽ được tải ở đây...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            getPromotionsContent: function() {
+                return `
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-percent me-2"></i>Quản lý Khuyến mãi</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Nội dung quản lý khuyến mãi sẽ được tải ở đây...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            getFaqContent: function() {
+                return `
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-question-circle me-2"></i>Quản lý FAQ</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Nội dung quản lý FAQ sẽ được tải ở đây...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            getSettingsContent: function() {
+                return `
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Cài đặt Hệ thống</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Nội dung cài đặt hệ thống sẽ được tải ở đây...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            handleGlobalSearch: function(query) {
+                console.log('Global search:', query);
+                // Implement global search functionality
+            },
+            
+            forceInit: function() {
+                this.init();
             }
-        },
+        };
 
-        // Set active navigation item
-        setActiveNav(pageName) {
-            const navLinks = document.querySelectorAll('.sidebar .nav-link');
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('data-page') === pageName) {
-                    link.classList.add('active');
-                }
-            });
+        // Logout function
+        function logout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                // Redirect to login page
+                window.location.href = '/auth/login';
+            }
         }
-    };
 
-    // Multiple initialization attempts with better detection
-    console.log('=== AdminLayout Script loaded - Context:', document.readyState, 'URL:', window.location.href);
-
-    // Enhanced initialization function
-    function tryInitializeAdminLayout(attemptNumber, context) {
-        console.log(`=== Initialize attempt ${attemptNumber} (${context}) ===`);
-        console.log('Document state:', document.readyState);
-        console.log('Body exists:', !!document.body);
-        console.log('Required elements exist:', {
-            sidebarToggle: !!document.getElementById('sidebarToggle'),
-            sidebar: !!document.getElementById('sidebar'),
-            mainContent: !!document.getElementById('mainContent'),
-            dropdown: !!document.querySelector('.nav-item.dropdown')
-        });
-
-        if (!window.AdminLayoutInitialized) {
-            console.log(`Running AdminLayout.init() - attempt ${attemptNumber}`);
-            window.AdminLayout.init();
-        } else {
-            console.log('AdminLayout already initialized, skipping');
-        }
-    }
-
-    // Try 1: DOMContentLoaded
-    if (document.readyState === 'loading') {
+        // Initialize when DOM is loaded
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('DOM loaded - attempt 1');
-            setTimeout(() => tryInitializeAdminLayout(1, 'DOMContentLoaded'), 100);
+            AdminLayout.init();
         });
-    } else {
-        console.log('DOM already loaded - immediate attempt 1');
-        setTimeout(() => tryInitializeAdminLayout(1, 'immediate'), 100);
-    }
-
-    // Try 2: Window load
-    if (document.readyState !== 'complete') {
-        window.addEventListener('load', function() {
-            console.log('Window loaded - attempt 2');
-            setTimeout(() => tryInitializeAdminLayout(2, 'window.load'), 200);
-        });
-    } else {
-        console.log('Window already loaded - immediate attempt 2');
-        setTimeout(() => tryInitializeAdminLayout(2, 'window.complete'), 200);
-    }
-
-    // Try 3: Delayed fallback
-    setTimeout(() => tryInitializeAdminLayout(3, 'timeout.500'), 500);
-    setTimeout(() => tryInitializeAdminLayout(4, 'timeout.1000'), 1000);
-    setTimeout(() => tryInitializeAdminLayout(5, 'timeout.2000'), 2000);
-
-    // Manual trigger (use in console if needed)
-    // window.AdminLayout.forceInit()
 </script>
 </body>
 </html>

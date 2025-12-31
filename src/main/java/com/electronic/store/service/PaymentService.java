@@ -286,7 +286,7 @@ public class PaymentService {
         // Build request
         Map<String, Object> request = new HashMap<>();
         request.put("partnerCode", moMoConfig.getPartnerCode());
-        request.put("partnerName", "Electronic Store");
+        request.put("partnerName", "SneakerHouse");
         request.put("storeId", "ElectronicStore");
         request.put("requestId", requestId);
         request.put("amount", amount);

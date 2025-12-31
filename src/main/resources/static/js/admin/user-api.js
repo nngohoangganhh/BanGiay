@@ -175,34 +175,34 @@ class AdminUserAPI {
     }
 
     // Export users to Excel
-    async exportUsers(filters = {}) {
-        try {
-            const queryParams = new URLSearchParams();
+    // async exportUsers(filters = {}) {
+    //     try {
+    //         const queryParams = new URLSearchParams();
 
-            // Add filter params if provided
-            if (filters.role) queryParams.append('role', filters.role);
-            if (filters.status) queryParams.append('status', filters.status);
-            if (filters.search) queryParams.append('search', filters.search);
+    //         // Add filter params if provided
+    //         if (filters.role) queryParams.append('role', filters.role);
+    //         if (filters.status) queryParams.append('status', filters.status);
+    //         if (filters.search) queryParams.append('search', filters.search);
 
-            const response = await axios.get(`${this.baseURL}/export?${queryParams.toString()}`, {
-                responseType: 'blob'
-            });
+    //         const response = await axios.get(`${this.baseURL}/export?${queryParams.toString()}`, {
+    //             responseType: 'blob'
+    //         });
 
-            // Create download link
-            const url = window.URL.createObjectURL(new Blob([response.data]));
-            const link = document.createElement('a');
-            link.href = url;
-            link.setAttribute('download', `users_${new Date().toISOString().split('T')[0]}.xlsx`);
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            window.URL.revokeObjectURL(url);
+    //         // Create download link
+    //         const url = window.URL.createObjectURL(new Blob([response.data]));
+    //         const link = document.createElement('a');
+    //         link.href = url;
+    //         link.setAttribute('download', `users_${new Date().toISOString().split('T')[0]}.xlsx`);
+    //         document.body.appendChild(link);
+    //         link.click();
+    //         link.remove();
+    //         window.URL.revokeObjectURL(url);
 
-            return { success: true, message: 'Xuất file thành công' };
-        } catch (error) {
-            return this.handleError(error, 'Không thể xuất file Excel');
-        }
-    }
+    //         return { success: true, message: 'Xuất file thành công' };
+    //     } catch (error) {
+    //         return this.handleError(error, 'Không thể xuất file Excel');
+    //     }
+    // }
 
     // Handle successful response
     handleResponse(response) {
@@ -439,7 +439,7 @@ class EnhancedUserManager {
 
         } catch (error) {
             console.error('Error exporting users:', error);
-            this.api.showErrorMessage('Không thể xuất file Excel');
+            // this.api.showErrorMessage('Không thể xuất file Excel');
         }
     }
 

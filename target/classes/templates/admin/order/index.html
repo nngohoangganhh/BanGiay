@@ -429,9 +429,19 @@
                         <small class="text-muted">${order.paymentMethod}</small>
                     </td>
                     <td>
-                        <button class="btn btn-outline-primary btn-sm" onclick="viewOrderDetail(${order.id})" title="Xem chi tiết">
-                            <i class="fas fa-eye"></i>
-                        </button>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-outline-primary btn-sm" onclick="viewOrderDetail(${order.id})" title="Xem chi tiết">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${order.status === 'PENDING' ? 
+                                `<button class="btn btn-outline-danger btn-sm" onclick="deleteOrder(${order.id})" title="Xóa đơn hàng">
+                                    <i class="fas fa-trash"></i>
+                                </button>` : 
+                                `<button class="btn btn-outline-secondary btn-sm" disabled title="Chỉ có thể xóa đơn hàng đang chờ xử lý">
+                                    <i class="fas fa-trash"></i>
+                                </button>`
+                            }
+                        </div>
                     </td>
                 </tr>
             `).join('');
@@ -537,6 +547,44 @@
 
         function viewOrderDetail(orderId) {
             window.location.href = `/admin/orders/${orderId}/detail`;
+        }
+
+        async function deleteOrder(orderId) {
+            // Show confirmation dialog
+            if (!confirm('Bạn có chắc chắn muốn xóa đơn hàng này? Hành động này không thể hoàn tác!')) {
+                return;
+            }
+
+            try {
+                // Show loading
+                showAlert('info', 'Đang xóa đơn hàng...');
+                console.log('Deleting order:', orderId);
+
+                const response = await fetch(`/admin/orders/api/${orderId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                console.log('Response status:', response.status);
+                const result = await response.json();
+                console.log('Response result:', result);
+
+                if (result.success) {
+                    showAlert('success', 'Xóa đơn hàng thành công');
+                    // Reload orders list
+                    loadOrders();
+                    // Refresh statistics
+                    loadStatistics();
+                } else {
+                    showAlert('danger', result.message || 'Lỗi khi xóa đơn hàng');
+                }
+
+            } catch (error) {
+                console.error('Error deleting order:', error);
+                showAlert('danger', 'Lỗi khi xóa đơn hàng: ' + error.message);
+            }
         }
 
         async function updateOrderStatus(orderId, newStatus) {

@@ -40,7 +40,7 @@ public class EmailService {
 
             helper.setFrom(fromAddress, fromName);
             helper.setTo(user.getEmail());
-            helper.setSubject("Xác thực tài khoản - Electronic Store");
+            helper.setSubject("Xác thực tài khoản - SneakerHouse");
 
             String htmlContent = buildVerificationEmailContent(user.getFullName(), verificationUrl);
             helper.setText(htmlContent, true);
@@ -72,15 +72,15 @@ public class EmailService {
         <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
             <div style="background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
                 <h1 style="color: white; margin: 0; font-size: 28px;">
-                    <i style="font-size: 32px;">💻</i><br>
-                    Electronic Store
+                    <i style="font-size: 32px;">👟</i><br>
+                    SneakerHouse
                 </h1>
             </div>
 
             <div style="background: #f8f9fa; padding: 30px; border-radius: 0 0 10px 10px; border: 1px solid #e9ecef;">
                 <h2 style="color: #495057; margin-bottom: 20px;">Xin chào %s!</h2>
 
-                <p style="margin-bottom: 20px;">Cảm ơn bạn đã đăng ký tài khoản tại Electronic Store. Để hoàn tất quá trình đăng ký, vui lòng xác thực địa chỉ email của bạn.</p>
+                <p style="margin-bottom: 20px;">Cảm ơn bạn đã đăng ký tài khoản tại SneakerHouse. Để hoàn tất quá trình đăng ký, vui lòng xác thực địa chỉ email của bạn.</p>
 
                 <div style="text-align: center; margin: 30px 0;">
                     <a href="%s"
@@ -131,7 +131,7 @@ public class EmailService {
 
             helper.setFrom(fromAddress, fromName);
             helper.setTo(user.getEmail());
-            helper.setSubject("Gửi lại link xác thực - Electronic Store");
+            helper.setSubject("Gửi lại link xác thực - SneakerHouse");
 
             String htmlContent = buildVerificationEmailContent(user.getFullName(), verificationUrl);
             helper.setText(htmlContent, true);

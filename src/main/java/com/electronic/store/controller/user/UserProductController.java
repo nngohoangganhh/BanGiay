@@ -100,6 +100,7 @@ public class UserProductController {
         }
     }
 
+
     /**
      * Lấy sản phẩm liên quan theo danh mục
      * GET /api/products/1/related

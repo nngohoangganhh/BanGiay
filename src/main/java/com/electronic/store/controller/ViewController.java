@@ -24,7 +24,7 @@ public class ViewController {
      */
     @GetMapping("/auth/login")
     public String login(Model model) {
-        model.addAttribute("title", "Đăng Nhập - Electronic Store");
+        model.addAttribute("title", "Đăng Nhập - SneakerHouse");
         return "auth/login";
     }
 
@@ -36,13 +36,13 @@ public class ViewController {
 
     @GetMapping("/auth/register")
     public String register(Model model) {
-        model.addAttribute("title", "Đăng Ký - Electronic Store");
+        model.addAttribute("title", "Đăng Ký - SneakerHouse");
         return "auth/register";
     }
 
     @GetMapping("/auth/check-email")
     public String checkEmail(@RequestParam(required = false) String email, Model model) {
-        model.addAttribute("title", "Kiểm Tra Email - Electronic Store");
+        model.addAttribute("title", "Kiểm Tra Email - SneakerHouse");
         model.addAttribute("email", email);
         return "auth/check-email";
     }
@@ -55,7 +55,7 @@ public class ViewController {
 
     @GetMapping("/auth/email-verification-success")
     public String emailVerificationSuccess(@RequestParam(required = false) String message, Model model) {
-        model.addAttribute("title", "Email Xác Thực Thành Công - Electronic Store");
+        model.addAttribute("title", "Email Xác Thực Thành Công - SneakerHouse");
         if (message == null) {
             message = "Email đã được xác thực thành công! Bạn có thể đăng nhập ngay bây giờ.";
         }
@@ -167,6 +167,24 @@ public class ViewController {
     }
 
     /**
+     * FAQ Management Routes
+     */
+    @GetMapping("/admin/faq")
+    public String adminFaq(Model model) {
+        model.addAttribute("title", "Quản lý FAQ");
+        return "admin/faq/index";
+    }
+
+    /**
+     * Admin Settings Route
+     */
+    @GetMapping("/admin/settings")
+    public String adminSettings(Model model) {
+        model.addAttribute("title", "Cài đặt Hệ thống");
+        return "admin/settings";
+    }
+
+    /**
      * Admin User Management Routes
      */
     @GetMapping("/admin/users")
@@ -193,7 +211,7 @@ public class ViewController {
      */
     @GetMapping("/user/home")
     public String userHome(Model model) {
-        model.addAttribute("title", "Trang chủ - Electronic Store");
+        model.addAttribute("title", "Trang chủ - SneakerHouse");
         return "user/home";
     }
 
@@ -209,56 +227,56 @@ public class ViewController {
 
     @GetMapping("/user/products")
     public String userProducts(Model model) {
-        model.addAttribute("title", "Sản phẩm - Electronic Store");
+        model.addAttribute("title", "Sản phẩm - SneakerHouse");
         return "user/product/index";
     }
 
     @GetMapping("/user/products/{id}")
     public String userProductDetail(@PathVariable Long id, Model model) {
-        model.addAttribute("title", "Chi tiết sản phẩm - Electronic Store");
+        model.addAttribute("title", "Chi tiết sản phẩm - SneakerHouse");
         model.addAttribute("productId", id);
         return "user/product/detail";
     }
 
     @GetMapping("/user/cart")
     public String userCart(Model model) {
-        model.addAttribute("title", "Giỏ hàng - Electronic Store");
+        model.addAttribute("title", "Giỏ hàng - SneakerHouse");
         return "user/cart/index";
     }
 
     @GetMapping("/user/checkout")
     public String userCheckout(Model model) {
-        model.addAttribute("title", "Thanh toán - Electronic Store");
+        model.addAttribute("title", "Thanh toán - SneakerHouse");
         return "user/checkout/index";
     }
 
     @GetMapping("/user/payment/result")
     public String userPaymentResult(Model model) {
-        model.addAttribute("title", "Kết quả thanh toán - Electronic Store");
+        model.addAttribute("title", "Kết quả thanh toán - SneakerHouse");
         return "user/payment/result";
     }
 
     @GetMapping("/user/orders")
     public String userOrders(Model model) {
-        model.addAttribute("title", "Lịch sử đặt hàng - Electronic Store");
+        model.addAttribute("title", "Lịch sử đặt hàng - SneakerHouse");
         return "user/orders/index";
     }
 
     @GetMapping("/user/wishlist")
     public String userWishlist(Model model) {
-        model.addAttribute("title", "Danh sách yêu thích - Electronic Store");
+        model.addAttribute("title", "Danh sách yêu thích - SneakerHouse");
         return "user/wishlist/index";
     }
 
     @GetMapping("/user/faq")
     public String userFaq(Model model) {
-        model.addAttribute("title", "Câu hỏi thường gặp - Electronic Store");
+        model.addAttribute("title", "Câu hỏi thường gặp - SneakerHouse");
         return "user/faq/index";
     }
 
     @GetMapping("/user/contact")
     public String userContact(Model model) {
-        model.addAttribute("title", "Liên hệ - Electronic Store");
+        model.addAttribute("title", "Liên hệ - SneakerHouse");
         return "user/contact/index";
     }
 }

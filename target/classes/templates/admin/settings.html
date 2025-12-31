@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cài đặt Hệ thống - Admin Panel</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Admin CSS -->
+    <link href="/css/admin.css" rel="stylesheet">
+    
+    <!-- Load axios first -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body class="admin-body">
+    <div id="layoutContainer">
+        <!-- Layout will be loaded here -->
+    </div>
+
+    <script>
+        // Utility function to properly load admin layout with script execution
+        async function loadAdminLayoutWithScripts(contentLoader, activeNavPage) {
+            try {
+                console.log('Loading admin layout for page:', activeNavPage);
+
+                // Fetch the admin layout
+                const response = await fetch('/admin/layouts/app.html');
+                const layoutHtml = await response.text();
+
+                // Create a temporary container to parse the HTML
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = layoutHtml;
+
+                // Extract and execute scripts manually
+                const scripts = tempDiv.querySelectorAll('script');
+
+                // Inject layout into container
+                document.getElementById('layoutContainer').innerHTML = layoutHtml;
+
+                // Execute scripts manually to ensure they run
+                scripts.forEach(script => {
+                    if (script.src) {
+                        // External script - check if already loaded
+                        if (!document.querySelector(`script[src="${script.src}"]`)) {
+                            const newScript = document.createElement('script');
+                            newScript.src = script.src;
+                            newScript.onload = () => console.log('External script loaded:', script.src);
+                            document.head.appendChild(newScript);
+                        }
+                    } else {
+                        // Inline script
+                        const newScript = document.createElement('script');
+                        newScript.textContent = script.textContent;
+                        document.head.appendChild(newScript);
+                    }
+                });
+
+                // Wait for layout and scripts to be fully loaded
+                setTimeout(() => {
+                    // Force AdminLayout initialization if it exists
+                    if (window.AdminLayout) {
+                        console.log('Force initializing AdminLayout...');
+                        window.AdminLayout.forceInit();
+
+                        setTimeout(() => {
+                            if (activeNavPage) {
+                                window.AdminLayout.setActiveNav(activeNavPage);
+                            }
+                        }, 200);
+                    }
+
+                    // Load page-specific content
+                    if (contentLoader) {
+                        contentLoader();
+                    }
+                }, 500);
+
+            } catch (error) {
+                console.error('Error loading layout:', error);
+                document.getElementById('layoutContainer').innerHTML =
+                    '<div class="alert alert-danger">Không thể tải giao diện. Vui lòng thử lại!</div>';
+            }
+        }
+
+        // Load admin layout and inject settings content
+        async function loadSettingsPage() {
+            await loadAdminLayoutWithScripts(loadSettingsContent, 'settings');
+        }
+
+        // Load settings specific content
+        function loadSettingsContent() {
+            const pageContent = document.getElementById('pageContent');
+            if (pageContent) {
+                pageContent.innerHTML = `
+                    <!-- Page Header -->
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">
+                            <i class="fas fa-cog me-2"></i>Cài đặt Hệ thống
+                        </h1>
+                    </div>
+
+                    <!-- Alert Messages -->
+                    <div id="alertContainer"></div>
+
+                    <!-- Settings Tabs -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <ul class="nav nav-tabs card-header-tabs" id="settingsTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab">
+                                        <i class="fas fa-cog me-2"></i>Cài đặt chung
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="email-tab" data-bs-toggle="tab" data-bs-target="#email" type="button" role="tab">
+                                        <i class="fas fa-envelope me-2"></i>Email
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button" role="tab">
+                                        <i class="fas fa-shield-alt me-2"></i>Bảo mật
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="backup-tab" data-bs-toggle="tab" data-bs-target="#backup" type="button" role="tab">
+                                        <i class="fas fa-database me-2"></i>Sao lưu
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-body">
+                            <div class="tab-content" id="settingsTabContent">
+                                <!-- General Settings -->
+                                <div class="tab-pane fade show active" id="general" role="tabpanel">
+                                    <form id="generalSettingsForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="siteName" class="form-label">Tên website</label>
+                                                    <input type="text" class="form-control" id="siteName" value="SneakerHouse">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="siteDescription" class="form-label">Mô tả website</label>
+                                                    <textarea class="form-control" id="siteDescription" rows="3">Cửa hàng giày sneaker chính hãng</textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="siteEmail" class="form-label">Email liên hệ</label>
+                                                    <input type="email" class="form-control" id="siteEmail" value="contact@sneakerhouse.com">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="sitePhone" class="form-label">Số điện thoại</label>
+                                                    <input type="tel" class="form-control" id="sitePhone" value="0123456789">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="currency" class="form-label">Đơn vị tiền tệ</label>
+                                                    <select class="form-select" id="currency">
+                                                        <option value="VND" selected>VND (Việt Nam Đồng)</option>
+                                                        <option value="USD">USD (US Dollar)</option>
+                                                        <option value="EUR">EUR (Euro)</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="timezone" class="form-label">Múi giờ</label>
+                                                    <select class="form-select" id="timezone">
+                                                        <option value="Asia/Ho_Chi_Minh" selected>Asia/Ho_Chi_Minh</option>
+                                                        <option value="UTC">UTC</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i>Lưu cài đặt
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Email Settings -->
+                                <div class="tab-pane fade" id="email" role="tabpanel">
+                                    <form id="emailSettingsForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="smtpHost" class="form-label">SMTP Host</label>
+                                                    <input type="text" class="form-control" id="smtpHost" value="smtp.gmail.com">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="smtpPort" class="form-label">SMTP Port</label>
+                                                    <input type="number" class="form-control" id="smtpPort" value="587">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="smtpUsername" class="form-label">SMTP Username</label>
+                                                    <input type="email" class="form-control" id="smtpUsername">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="smtpPassword" class="form-label">SMTP Password</label>
+                                                    <input type="password" class="form-control" id="smtpPassword">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="smtpSSL" checked>
+                                                <label class="form-check-label" for="smtpSSL">
+                                                    Sử dụng SSL/TLS
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i>Lưu cài đặt Email
+                                        </button>
+                                        <button type="button" class="btn btn-info ms-2" onclick="testEmail()">
+                                            <i class="fas fa-paper-plane me-2"></i>Test Email
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Security Settings -->
+                                <div class="tab-pane fade" id="security" role="tabpanel">
+                                    <form id="securitySettingsForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="sessionTimeout" class="form-label">Thời gian hết hạn phiên (phút)</label>
+                                                    <input type="number" class="form-control" id="sessionTimeout" value="30">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="maxLoginAttempts" class="form-label">Số lần đăng nhập tối đa</label>
+                                                    <input type="number" class="form-control" id="maxLoginAttempts" value="5">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="passwordMinLength" class="form-label">Độ dài mật khẩu tối thiểu</label>
+                                                    <input type="number" class="form-control" id="passwordMinLength" value="8">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="lockoutDuration" class="form-label">Thời gian khóa tài khoản (phút)</label>
+                                                    <input type="number" class="form-control" id="lockoutDuration" value="15">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="requireStrongPassword" checked>
+                                                <label class="form-check-label" for="requireStrongPassword">
+                                                    Yêu cầu mật khẩu mạnh
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i>Lưu cài đặt Bảo mật
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Backup Settings -->
+                                <div class="tab-pane fade" id="backup" role="tabpanel">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h6 class="mb-0">Sao lưu thủ công</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    <p class="card-text">Tạo bản sao lưu ngay lập tức</p>
+                                                    <button type="button" class="btn btn-success" onclick="createBackup()">
+                                                        <i class="fas fa-download me-2"></i>Tạo sao lưu
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h6 class="mb-0">Sao lưu tự động</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="mb-3">
+                                                        <label for="backupFrequency" class="form-label">Tần suất sao lưu</label>
+                                                        <select class="form-select" id="backupFrequency">
+                                                            <option value="daily">Hàng ngày</option>
+                                                            <option value="weekly" selected>Hàng tuần</option>
+                                                            <option value="monthly">Hàng tháng</option>
+                                                        </select>
+                                                    </div>
+                                                    <button type="button" class="btn btn-primary" onclick="saveBackupSettings()">
+                                                        <i class="fas fa-save me-2"></i>Lưu cài đặt
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <h6>Lịch sử sao lưu</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Ngày tạo</th>
+                                                        <th>Kích thước</th>
+                                                        <th>Trạng thái</th>
+                                                        <th>Thao tác</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>2024-01-15 10:30</td>
+                                                        <td>25.6 MB</td>
+                                                        <td><span class="badge bg-success">Thành công</span></td>
+                                                        <td>
+                                                            <button class="btn btn-sm btn-outline-primary">
+                                                                <i class="fas fa-download"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Initialize settings features
+                initSettingsFeatures();
+            }
+        }
+
+        // Initialize settings specific features
+        function initSettingsFeatures() {
+            // Setup form submissions
+            setupFormHandlers();
+        }
+
+        // Setup form handlers
+        function setupFormHandlers() {
+            // General settings form
+            const generalForm = document.getElementById('generalSettingsForm');
+            if (generalForm) {
+                generalForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveGeneralSettings();
+                });
+            }
+
+            // Email settings form
+            const emailForm = document.getElementById('emailSettingsForm');
+            if (emailForm) {
+                emailForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveEmailSettings();
+                });
+            }
+
+            // Security settings form
+            const securityForm = document.getElementById('securitySettingsForm');
+            if (securityForm) {
+                securityForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveSecuritySettings();
+                });
+            }
+        }
+
+        // Save general settings
+        function saveGeneralSettings() {
+            showAlert('success', 'Đã lưu cài đặt chung thành công!');
+        }
+
+        // Save email settings
+        function saveEmailSettings() {
+            showAlert('success', 'Đã lưu cài đặt email thành công!');
+        }
+
+        // Save security settings
+        function saveSecuritySettings() {
+            showAlert('success', 'Đã lưu cài đặt bảo mật thành công!');
+        }
+
+        // Test email
+        function testEmail() {
+            showAlert('info', 'Đang gửi email test...');
+        }
+
+        // Create backup
+        function createBackup() {
+            showAlert('info', 'Đang tạo bản sao lưu...');
+        }
+
+        // Save backup settings
+        function saveBackupSettings() {
+            showAlert('success', 'Đã lưu cài đặt sao lưu thành công!');
+        }
+
+        // Show alert message
+        function showAlert(type, message) {
+            const alertContainer = document.getElementById('alertContainer');
+            if (alertContainer) {
+                const alertId = 'alert-' + Date.now();
+                alertContainer.innerHTML = `
+                    <div id="${alertId}" class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        <i class="fas ${getAlertIcon(type)} me-2"></i>
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+
+                // Auto hide after 5 seconds for success/info alerts
+                if (type === 'success' || type === 'info') {
+                    setTimeout(() => {
+                        const alert = document.getElementById(alertId);
+                        if (alert) {
+                            const bsAlert = new bootstrap.Alert(alert);
+                            bsAlert.close();
+                        }
+                    }, 5000);
+                }
+            }
+        }
+
+        // Get alert icon based on type
+        function getAlertIcon(type) {
+            switch (type) {
+                case 'success': return 'fa-check-circle';
+                case 'danger': return 'fa-exclamation-triangle';
+                case 'warning': return 'fa-exclamation-triangle';
+                case 'info': return 'fa-info-circle';
+                default: return 'fa-info-circle';
+            }
+        }
+
+        // Load settings page when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettingsPage();
+        });
+    </script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

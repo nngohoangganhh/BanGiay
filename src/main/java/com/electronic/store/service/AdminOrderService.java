@@ -3,6 +3,7 @@ package com.electronic.store.service;
 import com.electronic.store.dto.response.ApiResponse;
 import com.electronic.store.entity.Order;
 import com.electronic.store.repository.OrderRepository;
+import com.electronic.store.repository.OrderItemRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,9 @@ public class AdminOrderService {
 
     @Autowired
     private OrderRepository orderRepository;
+
+    @Autowired
+    private OrderItemRepository orderItemRepository;
 
     /**
      * Lấy tất cả đơn hàng với phân trang và filter
@@ -244,6 +248,41 @@ public class AdminOrderService {
                 return false; // Final states
             default:
                 return false;
+        }
+    }
+
+    /**
+     * Xóa đơn hàng
+     */
+    @Transactional
+    public ApiResponse<String> deleteOrder(Long orderId) {
+        try {
+            Optional<Order> orderOpt = orderRepository.findById(orderId);
+
+            if (orderOpt.isEmpty()) {
+                return ApiResponse.error("Không tìm thấy đơn hàng");
+            }
+
+            Order order = orderOpt.get();
+
+            // Check if order can be deleted (only pending orders can be deleted)
+            if (order.getStatus() != Order.OrderStatus.PENDING) {
+                return ApiResponse.error("Chỉ có thể xóa đơn hàng đang chờ xử lý");
+            }
+
+            // Delete order items first
+            orderItemRepository.deleteByOrderId(orderId);
+
+            // Delete the order
+            orderRepository.delete(order);
+
+            logger.info("Order deleted: orderId={}, orderNumber={}", orderId, order.getOrderId());
+
+            return ApiResponse.success("Xóa đơn hàng thành công", "Đơn hàng đã được xóa");
+
+        } catch (Exception e) {
+            logger.error("Error deleting order: orderId={}", orderId, e);
+            return ApiResponse.error("Lỗi khi xóa đơn hàng: " + e.getMessage());
         }
     }
 }

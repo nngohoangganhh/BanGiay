@@ -59,9 +59,10 @@ public class AuthService {
             User user = userRepository.findByUsernameOrEmail(loginRequest.getUsername(), loginRequest.getUsername())
                     .orElse(null);
 
+            ApiResponse<LoginResponse> error = ApiResponse.error("Invalid username/email or password");
             if (user == null) {
                 logger.error("User not found with username/email: {}", loginRequest.getUsername());
-                return ApiResponse.error("Invalid username/email or password");
+                return error;
             }
 
             logger.info("Found user: {}, role: {}", user.getUsername(), user.getRole());
@@ -69,7 +70,7 @@ public class AuthService {
             // 2. Kiểm tra password
             if (!passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
                 logger.error("Invalid password for user: {}", loginRequest.getUsername());
-                return ApiResponse.error("Invalid username/email or password");
+                return error;
             }
 
             logger.info("Password verified for user: {}", user.getUsername());

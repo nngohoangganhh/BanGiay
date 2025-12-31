@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sản phẩm - Electronic Store</title>
+    <title>Sản phẩm - SneakerHouse</title>
     <!-- Load Bootstrap trước khi load layout -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
@@ -95,7 +95,9 @@
                 const urlParams = new URLSearchParams(window.location.search);
                 const categoryFromUrl = urlParams.get('category');
                 if (categoryFromUrl) {
+                    // Try to find category by name first
                     currentCategoryId = categoryFromUrl;
+                    console.log('Category from URL:', categoryFromUrl);
                 }
                 pageContent.innerHTML = `
                     <!-- Products Page Header -->
@@ -121,12 +123,12 @@
                                     <div>
                                         <h1 class="products-title">
                                             <span class="title-icon">
-                                                <i class="fas fa-microchip"></i>
+                                                <i class="fas fa-shoe-prints"></i>
                                             </span>
-                                            Sản phẩm công nghệ
+                                            Sneaker Collection
                                         </h1>
                                         <p class="products-subtitle">
-                                            Khám phá bộ sưu tập thiết bị điện tử hàng đầu với chất lượng premium
+                                            Khám phá bộ sưu tập giày sneaker hàng đầu với chất lượng premium
                                         </p>
                                     </div>
                                     <div class="products-count">
@@ -239,8 +241,8 @@
                         /* Products Page Styles */
                         .products-header {
                             padding: 40px 0 60px;
-                            background: linear-gradient(135deg, #FAFAFA 0%, #F8FAFC 100%);
-                            border-bottom: 1px solid #E0E0E0;
+                            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+                            border-bottom: 1px solid #ff6b35;
                         }
 
                         .premium-breadcrumb {
@@ -259,17 +261,17 @@
                         }
 
                         .premium-breadcrumb .breadcrumb-item a {
-                            color: #9E9E9E;
+                            color: #2c3e50;
                             text-decoration: none;
                             transition: color 0.3s ease;
                         }
 
                         .premium-breadcrumb .breadcrumb-item a:hover {
-                            color: #3B82F6;
+                            color: #ff6b35;
                         }
 
                         .premium-breadcrumb .breadcrumb-item.active {
-                            color: #2E2E2E;
+                            color: #000000;
                             font-weight: 600;
                         }
 
@@ -280,7 +282,7 @@
                         .products-title {
                             font-size: 2.5rem;
                             font-weight: 700;
-                            color: #121212;
+                            color: #000000;
                             margin-bottom: 12px;
                             display: flex;
                             align-items: center;
@@ -290,7 +292,7 @@
                         .title-icon {
                             width: 56px;
                             height: 56px;
-                            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+                            background: linear-gradient(135deg, #ff6b35, #2c3e50);
                             border-radius: 14px;
                             display: flex;
                             align-items: center;
@@ -302,7 +304,7 @@
 
                         .products-subtitle {
                             font-size: 1.125rem;
-                            color: #2E2E2E;
+                            color: #000000;
                             margin: 0;
                         }
 
@@ -310,7 +312,7 @@
                             background: white;
                             padding: 16px 24px;
                             border-radius: 12px;
-                            border: 1px solid #E0E0E0;
+                            border: 1px solid #ff6b35;
                             text-align: center;
                             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
                         }
@@ -319,13 +321,13 @@
                             display: block;
                             font-size: 1.5rem;
                             font-weight: 700;
-                            color: #3B82F6;
+                            color: #ff6b35;
                             line-height: 1;
                         }
 
                         .count-label {
                             font-size: 12px;
-                            color: #9E9E9E;
+                            color: #2c3e50;
                             text-transform: uppercase;
                             letter-spacing: 0.5px;
                             font-weight: 600;
@@ -334,14 +336,14 @@
                         /* Filter Section */
                         .filter-section {
                             padding: 40px 0;
-                            background: #FAFAFA;
+                            background: #ffffff;
                         }
 
                         .filter-card {
                             background: white;
                             padding: 32px;
                             border-radius: 16px;
-                            border: 1px solid #E0E0E0;
+                            border: 1px solid #ff6b35;
                             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
                         }
 
@@ -353,7 +355,7 @@
                         .filter-label {
                             font-size: 14px;
                             font-weight: 600;
-                            color: #2E2E2E;
+                            color: #000000;
                             margin-bottom: 8px;
                             display: flex;
                             align-items: center;
@@ -361,17 +363,17 @@
 
                         .premium-input, .premium-select {
                             padding: 12px 16px;
-                            border: 1px solid #E0E0E0;
+                            border: 1px solid #ff6b35;
                             border-radius: 8px;
                             font-size: 14px;
                             background: white;
                             transition: all 0.3s ease;
-                            color: #2E2E2E;
+                            color: #000000;
                         }
 
                         .premium-input:focus, .premium-select:focus {
                             outline: none;
-                            border-color: #3B82F6;
+                            border-color: #ff6b35;
                             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
                         }
 
@@ -386,7 +388,7 @@
                             transform: translateY(-50%);
                             background: none;
                             border: none;
-                            color: #9E9E9E;
+                            color: #2c3e50;
                             cursor: pointer;
                             padding: 8px;
                             border-radius: 6px;
@@ -395,7 +397,7 @@
 
                         .search-clear-btn:hover {
                             background: #F5F5F5;
-                            color: #2E2E2E;
+                            color: #000000;
                         }
 
                         .premium-btn {
@@ -414,7 +416,7 @@
                         }
 
                         .premium-btn-refresh {
-                            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+                            background: linear-gradient(135deg, #ff6b35, #2c3e50);
                             color: white;
                         }
 
@@ -425,12 +427,12 @@
 
                         .premium-btn-outline {
                             background: white;
-                            color: #3B82F6;
-                            border: 1px solid #3B82F6;
+                            color: #ff6b35;
+                            border: 1px solid #ff6b35;
                         }
 
                         .premium-btn-outline:hover {
-                            background: #3B82F6;
+                            background: #ff6b35;
                             color: white;
                         }
 
@@ -462,8 +464,8 @@
                         .spinner {
                             width: 40px;
                             height: 40px;
-                            border: 3px solid #E0E0E0;
-                            border-top: 3px solid #3B82F6;
+                            border: 3px solid #ff6b35;
+                            border-top: 3px solid #ff6b35;
                             border-radius: 50%;
                             animation: spin 1s linear infinite;
                         }
@@ -474,7 +476,7 @@
                         }
 
                         .loading-text {
-                            color: #9E9E9E;
+                            color: #2c3e50;
                             font-size: 14px;
                             margin: 0;
                         }
@@ -493,25 +495,25 @@
                         .no-results-icon {
                             width: 80px;
                             height: 80px;
-                            background: linear-gradient(135deg, #F8FAFC, #E0E0E0);
+                            background: linear-gradient(135deg, #f8f9fa, #ff6b35);
                             border-radius: 50%;
                             display: flex;
                             align-items: center;
                             justify-content: center;
                             margin: 0 auto 24px;
-                            color: #9E9E9E;
+                            color: #2c3e50;
                             font-size: 32px;
                         }
 
                         .no-results-title {
                             font-size: 1.5rem;
                             font-weight: 600;
-                            color: #2E2E2E;
+                            color: #000000;
                             margin-bottom: 12px;
                         }
 
                         .no-results-text {
-                            color: #9E9E9E;
+                            color: #2c3e50;
                             margin-bottom: 24px;
                             line-height: 1.5;
                         }
@@ -538,9 +540,9 @@
                         .premium-pagination .page-link {
                             padding: 12px 16px;
                             background: white;
-                            border: 1px solid #E0E0E0;
+                            border: 1px solid #ff6b35;
                             border-radius: 8px;
-                            color: #2E2E2E;
+                            color: #000000;
                             text-decoration: none;
                             font-weight: 500;
                             transition: all 0.3s ease;
@@ -549,34 +551,34 @@
                         }
 
                         .premium-pagination .page-link:hover {
-                            background: #3B82F6;
-                            border-color: #3B82F6;
+                            background: #ff6b35;
+                            border-color: #ff6b35;
                             color: white;
                         }
 
                         .premium-pagination .page-item.active .page-link {
-                            background: #3B82F6;
-                            border-color: #3B82F6;
+                            background: #ff6b35;
+                            border-color: #ff6b35;
                             color: white;
                         }
 
                         .premium-pagination .page-item.disabled .page-link {
-                            background: #F8FAFC;
-                            color: #9E9E9E;
+                            background: #f8f9fa;
+                            color: #2c3e50;
                             cursor: not-allowed;
                         }
 
                         .premium-pagination .page-item.disabled .page-link:hover {
-                            background: #F8FAFC;
-                            border-color: #E0E0E0;
-                            color: #9E9E9E;
+                            background: #f8f9fa;
+                            border-color: #ff6b35;
+                            color: #2c3e50;
                         }
 
                         /* Premium Product Cards */
                         .premium-product-card {
                             background: white;
                             border-radius: 16px;
-                            border: 1px solid #E0E0E0;
+                            border: 1px solid #ff6b35;
                             overflow: hidden;
                             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                             cursor: pointer;
@@ -586,14 +588,14 @@
                         .premium-product-card:hover {
                             transform: translateY(-4px);
                             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-                            border-color: #3B82F6;
+                            border-color: #ff6b35;
                         }
 
                         .product-image-container {
                             position: relative;
                             height: 220px;
                             overflow: hidden;
-                            background: linear-gradient(135deg, #FAFAFA, #F8FAFC);
+                            background: linear-gradient(135deg, #ffffff, #f8f9fa);
                         }
 
                         .product-image {
@@ -620,7 +622,7 @@
                         .product-placeholder {
                             width: 80px;
                             height: 80px;
-                            background: linear-gradient(135deg, #E0E0E0, #9E9E9E);
+                            background: linear-gradient(135deg, #ff6b35, #2c3e50);
                             border-radius: 50%;
                             display: flex;
                             align-items: center;
@@ -663,12 +665,12 @@
                             justify-content: center;
                             cursor: pointer;
                             transition: all 0.3s ease;
-                            color: #2E2E2E;
+                            color: #000000;
                             font-size: 16px;
                         }
 
                         .action-btn:hover {
-                            background: #3B82F6;
+                            background: #ff6b35;
                             color: white;
                             transform: scale(1.1);
                         }
@@ -695,7 +697,7 @@
                             display: flex;
                             align-items: center;
                             gap: 6px;
-                            color: #9E9E9E;
+                            color: #2c3e50;
                             font-size: 12px;
                             font-weight: 500;
                             text-transform: uppercase;
@@ -710,7 +712,7 @@
                         .product-name {
                             font-size: 1.125rem;
                             font-weight: 600;
-                            color: #121212;
+                            color: #000000;
                             margin-bottom: 16px;
                             line-height: 1.3;
                             display: -webkit-box;
@@ -734,7 +736,7 @@
                         .price {
                             font-size: 1.25rem;
                             font-weight: 700;
-                            color: #3B82F6;
+                            color: #ff6b35;
                             font-family: 'JetBrains Mono', monospace;
                         }
 
@@ -765,7 +767,7 @@
                         .stock-text {
                             font-size: 12px;
                             font-weight: 500;
-                            color: #9E9E9E;
+                            color: #2c3e50;
                         }
 
                         /* Responsive */
@@ -853,11 +855,11 @@
         }
 
         // Initialize products features
-        function initProductsFeatures() {
-            // Load categories for filter
-            loadCategories();
+        async function initProductsFeatures() {
+            // Load categories for filter first
+            await loadCategories();
 
-            // Load products data
+            // Load products data after categories are loaded
             loadProducts();
 
             // Setup search functionality
@@ -874,6 +876,20 @@
                 if (response.data.success) {
                     categoriesData = response.data.data;
                     renderCategoryFilter();
+                    
+                    // If we have a category from URL, try to find its ID
+                    if (currentCategoryId && isNaN(currentCategoryId)) {
+                        const category = categoriesData.find(cat => 
+                            cat.name.toLowerCase() === currentCategoryId.toLowerCase()
+                        );
+                        if (category) {
+                            currentCategoryId = category.id;
+                            console.log('Found category ID:', currentCategoryId);
+                        } else {
+                            console.log('Category not found:', currentCategoryId);
+                            currentCategoryId = '';
+                        }
+                    }
                 }
             } catch (error) {
                 console.error('Error loading categories:', error);
@@ -935,7 +951,12 @@
 
             } catch (error) {
                 console.error('Error loading products:', error);
-                showAlert('danger', 'Không thể tải danh sách sản phẩm');
+                hideLoadingSpinner();
+                if (error.response && error.response.status === 404) {
+                    showAlert('warning', 'Không tìm thấy sản phẩm nào');
+                } else {
+                    showAlert('danger', 'Không thể tải danh sách sản phẩm');
+                }
             }
         }
 
@@ -978,7 +999,7 @@
                     <div class="product-info">
                         <div class="product-category">
                             <i class="fas fa-tag"></i>
-                            <span>Electronics</span>
+                            <span>Sneaker</span>
                         </div>
                         <h3 class="product-name">${escapeHtml(product.name)}</h3>
                         <div class="product-footer">
